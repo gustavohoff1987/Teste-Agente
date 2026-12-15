@@ -4,7 +4,7 @@
 
 *Agente Diagnóstico Territorial da Força de Trabalho na Saúde*
 
-[Web application (Portuguese)](https://diagnostico-territorial.github.io/) · [Methodological specification](IMPLEMENTATION_SPEC.md) · [Technical documentation](Docs/) · [Development history](README-development.md)
+[Web application (Portuguese)](https://diagnostico-territorial.github.io/) · [Methodological specification](IMPLEMENTATION_SPEC.md) · [Technical documentation](Docs/) · [Development history](README-development.md) · [License: GNU AGPL v3](LICENSE)
 
 **Research software — evolving implementation.** This README describes the source snapshot based on [commit `6d0c6cbf`](https://github.com/gustavohoff1987/Teste-Agente/commit/6d0c6cbfdafe4f5b4729b371388edca07ad64c3a) of the `implantacao/cloud-run-pages` branch (19 November 2026). It does not designate a formally released version or claim complete scientific validation. The live application may evolve independently of this snapshot.
 
@@ -105,7 +105,7 @@ The reference dataset contains aggregated counts of medical doctors at 22 observ
 | States and Federal District | [Dados_Estados_Brasil.csv](Dados_Estados_Brasil.csv) | Distinct doctors within each federative unit |
 | Municipalities | [Dados_Municipios_Brasil.csv](Dados_Municipios_Brasil.csv) | Municipal workforce counts and territorial attributes |
 
-The population denominator uses the Brazilian Ministry of Health's municipal population estimates series, documented as consulted through TabNet on 13 November 2026. Municipal geographic identifiers and a documented coordinate-complement layer support spatial analysis. The geographic layer includes corrections for invalid coordinates based on municipal-seat coordinates from the Brazilian Institute of Geography and Statistics (IBGE).
+The population denominator uses the Brazilian Ministry of Health's municipal population estimates series, documented as consulted through TabNet on 13 November 2026. Municipal geographic identifiers and geographic coordinates used for spatial analysis are sourced from the Brazilian Institute of Geography and Statistics (Instituto Brasileiro de Geografia e Estatística, IBGE). IBGE is the source of the municipal coordinates throughout the Brazilian reference dataset, not merely of the corrections. In addition, a documented coordinate-complement layer uses official municipal-seat coordinates from IBGE's 2022 Population Census — Localities of Brazil dataset to replace invalid coordinates in six municipalities. For these replacements, the same coordinates are assumed across the 22 observation periods.
 
 Professionals may work in more than one municipality or state. Consequently, counts from different territorial units cannot be added and interpreted as distinct persons without an appropriate deduplication method. National and state counts are read from their own sources. Population-denominator assumptions and missing-data treatment are described in the [territorial scope documentation](Docs/ABRANGENCIA_TERRITORIAL.md) and [Brazil data validation record](Docs/DADOS_BRASIL_VALIDACAO.md).
 
@@ -210,7 +210,9 @@ Until a release is deposited, identify the software by its title, repository URL
 
 ## 11. License and contributions
 
-A formal software license must be established and documented in the repository before the scientific release. Public visibility does not itself grant permission to reuse, modify or redistribute the code. Any rights governing the included datasets and third-party dependencies must be considered separately.
+The software is licensed under the [GNU Affero General Public License, version 3 (AGPL-3.0)](LICENSE). This copyleft license permits use, modification and redistribution, including commercial use, subject to its terms. When a modified version supports remote interaction over a computer network, Section 13 requires that users interacting with it be offered access to its Corresponding Source. Redistribution is subject to the applicable source-code and licensing requirements. The software is provided without warranty, as specified in the license.
+
+The software license does not override separate rights, licenses or conditions applicable to third-party dependencies or datasets. For the authoritative terms, consult the [LICENSE file](LICENSE) and the [official GNU license text](https://www.gnu.org/licenses/agpl-3.0.html).
 
 Contributions, bug reports and methodological discussions may be submitted through the [repository's issue tracker](https://github.com/gustavohoff1987/Teste-Agente/issues), subject to the applicable contribution and licensing arrangements. Proposed changes should preserve the distinction between analytical results and language-model outputs, document methodological effects and maintain regression tests and data integrity.
 
@@ -218,7 +220,9 @@ Contributions, bug reports and methodological discussions may be submitted throu
 
 ## Resumo em português
 
-O Agente Diagnóstico Territorial da Força de Trabalho na Saúde é um software de pesquisa que integra métodos analíticos determinísticos, exploração visual interativa e uma camada conversacional governada para apoiar análises territoriais multidimensionais orientadas pela equidade. A base brasileira incorporada contém informações agregadas de médicos, com competências de janeiro e junho de 2014 a 2024. O motor analítico independe do modelo de linguagem. O Detector de Sinais e o Simulador de Cenários complementam as análises, sem produzir diagnósticos de necessidades de provimento nem previsões incondicionais. A implementação permanece em evolução, com limitações e decisões documentadas.
+O Agente Diagnóstico Territorial da Força de Trabalho na Saúde é um software de pesquisa que integra métodos analíticos determinísticos, exploração visual interativa e uma camada conversacional governada para apoiar análises territoriais multidimensionais orientadas pela equidade. A base brasileira incorporada contém informações agregadas de médicos, com competências de janeiro e junho de 2014 a 2024. As coordenadas geográficas municipais e os identificadores territoriais têm como fonte o Instituto Brasileiro de Geografia e Estatística (IBGE), inclusive na camada complementar de correção de coordenadas inválidas. O motor analítico independe do modelo de linguagem. O Detector de Sinais e o Simulador de Cenários complementam as análises, sem produzir diagnósticos de necessidades de provimento nem previsões incondicionais. A implementação permanece em evolução, com limitações e decisões documentadas.
+
+O código-fonte é disponibilizado sob a [licença GNU AGPL v3](LICENSE), observadas suas condições e os direitos específicos de dados e componentes de terceiros.
 
 A apresentação científica em inglês foi priorizada para divulgação internacional. A documentação técnica e o [README histórico em português](README-development.md) permanecem disponíveis.
 
