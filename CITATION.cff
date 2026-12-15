@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "Se você usar este software, cite-o como abaixo. / If you use this software, please cite it as below."
+type: software
+title: "Agente Diagnóstico Territorial da Força de Trabalho na Saúde"
+authors:
+  - family-names: "Hoff"
+    given-names: "Gustavo"
+    orcid: "https://orcid.org/0000-0001-7562-3147"
+version: 1.0.0
+date-released: 2026-12-15
+license: AGPL-3.0-only
+repository-code: "https://github.com/gustavohoff1987/Teste-Agente"
+url: "https://diagnostico-territorial.github.io/"

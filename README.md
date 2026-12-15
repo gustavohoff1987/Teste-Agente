@@ -6,7 +6,7 @@
 
 [Web application (Portuguese)](https://diagnostico-territorial.github.io/) · [License: GNU AGPL v3](LICENSE)
 
-**Research software — evolving implementation.** This README describes the source snapshot based on [commit `6d0c6cbf`](https://github.com/gustavohoff1987/Teste-Agente/commit/6d0c6cbfdafe4f5b4729b371388edca07ad64c3a) of the `implantacao/cloud-run-pages` branch (19 November 2026). It does not designate a formally released version or claim complete scientific validation. The live application may evolve independently of this snapshot.
+**Research software — version 1.0.0.** This README describes version 1.0.0 of the Territorial Diagnostic Agent, dated 15 December 2026 (see [CITATION.cff](CITATION.cff)). It does not claim complete scientific validation. The live application may evolve independently of this version.
 
 ## 1. Overview
 
@@ -93,7 +93,7 @@ The repository also contains turnover/cohort analysis routines and interface com
 
 ### Bundled Brazilian dataset
 
-The reference dataset contains aggregated counts of medical doctors at 22 observation periods (January and June of each year from 2014 to 2024). The sources are maintained separately:
+The reference dataset contains aggregated counts of medical doctors at 22 observation periods (January and June of each year from 2014 to 2024). The counts of medical doctors come from the National Registry of Health Establishments (Cadastro Nacional de Estabelecimentos de Saúde, CNES) of the Brazilian Ministry of Health, extracted in April 2025. The sources are maintained separately:
 
 | Territorial level | Versioned file | Counting unit |
 | --- | --- | --- |
@@ -153,15 +153,17 @@ For scientific reproducibility and independent deployment, the repository provid
 
 ## 9. Citation
 
-A formal software release and Zenodo DOI are planned. No DOI, release identifier, author list or ORCID is asserted here before confirmation of the publication metadata.
+The citation metadata (title, author, ORCID, version, release date, license and repository) are provided in [CITATION.cff](CITATION.cff), in the Citation File Format. The DOI will be included after the release is published.
 
-Until a release is deposited, identify the software by its title, repository URL, exact Git commit and access date. Once published, cite the version-specific DOI when reproducing analyses and include the concept DOI where appropriate to refer to the evolving project. A formal citation file can be added when the author and release metadata are confirmed.
+Until the DOI is available, cite the software by its title, author, version (1.0.0) and repository URL. Once it is published, cite the version-specific DOI when reproducing analyses and include the concept DOI where appropriate to refer to the evolving project.
 
 ## 10. License and contributions
 
-The software is licensed under the [GNU Affero General Public License, version 3 (AGPL-3.0)](LICENSE). This copyleft license permits use, modification and redistribution, including commercial use, subject to its terms. When a modified version supports remote interaction over a computer network, Section 13 requires that users interacting with it be offered access to its Corresponding Source. Redistribution is subject to the applicable source-code and licensing requirements. The software is provided without warranty, as specified in the license.
+Copyright (C) 2026 Gustavo Hoff
 
-The software license does not override separate rights, licenses or conditions applicable to third-party dependencies or datasets. For the authoritative terms, consult the [LICENSE file](LICENSE) and the [official GNU license text](https://www.gnu.org/licenses/agpl-3.0.html).
+The source code and documentation are licensed under the [GNU Affero General Public License, version 3 (AGPL-3.0)](LICENSE). This copyleft license permits use, modification and redistribution, including commercial use, subject to its terms. When a modified version supports remote interaction over a computer network, Section 13 requires that users interacting with it be offered access to its Corresponding Source. Redistribution is subject to the applicable source-code and licensing requirements. The software is provided without warranty, as specified in the license.
+
+The AGPL does not cover the data files from the Brazilian Ministry of Health and IBGE — the bundled Brazilian dataset ([Dados_Brasil.xlsx](Dados_Brasil.xlsx), [Dados_Estados_Brasil.csv](Dados_Estados_Brasil.csv) and [Dados_Municipios_Brasil.csv](Dados_Municipios_Brasil.csv)), the IBGE coordinate complement ([dados/brasil/complemento_coordenadas.json](dados/brasil/complemento_coordenadas.json)) and the IBGE municipal boundaries used to draw maps ([frontend/public/malha/](frontend/public/malha/)) — nor the bundled Inter typeface ([frontend/src/tipografia/](frontend/src/tipografia/) and [Docs/fichas/fontes/](Docs/fichas/fontes/)), distributed under the SIL Open Font License 1.1. These files remain subject to the terms of their original sources. The software license also does not override separate rights, licenses or conditions applicable to third-party dependencies. For the authoritative terms, consult the [LICENSE file](LICENSE) and the [official GNU license text](https://www.gnu.org/licenses/agpl-3.0.html).
 
 Contributions, bug reports and methodological discussions may be submitted through the [repository's issue tracker](https://github.com/gustavohoff1987/Teste-Agente/issues), subject to the applicable contribution and licensing arrangements. Proposed changes should preserve the distinction between analytical results and language-model outputs, document methodological effects and maintain regression tests and data integrity.
 
