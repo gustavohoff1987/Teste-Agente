@@ -32,6 +32,13 @@ AM = "13"  # prefixo IBGE do Amazonas
 GANCHO = """() => { const m = window.__adtMapa; if (!m) return null;
   return { pintura: m.pintura, escala: m.escala, dominio: m.dominio, contexto: m.contexto, esmaecidos: m.esmaecidos,
            brasil: m.brasil, largura: m.largura, altura: m.altura, vista: m.vista, desenhos: m.desenhos, pontos: m.pontos }; }"""
+# A legenda de tamanho do gráfico numa só leitura (15/12/2026): a largura de cada gráfico, a largura em que ele está desenhado (o
+# viewBox, que montarGrafico faz com max(280, largura)) e o valor e o raio de todas as marcas, na mesma avaliação do navegador.
+LEGENDA_DO_GRAFICO = """area => ({
+  larguras: [...area.querySelectorAll('[data-testid="analise-grafico"]')].map(g => {
+    const caixa = g.querySelector(':scope > svg')?.viewBox?.baseVal;
+    return [g.clientWidth, caixa ? caixa.width : null]; }),
+  marcas: [...area.querySelectorAll('[data-testid="analise-legenda-tamanho-item"]')].map(e => [+e.dataset.valor, +e.dataset.raio]) })"""
 
 
 def options_of(request):
@@ -154,6 +161,23 @@ def main():
                 anterior = chave
                 page.wait_for_timeout(250)
             raise AssertionError("o desenho do mapa não assentou")
+
+        def legenda_do_grafico():
+            """Valor e raio de todas as marcas da legenda de tamanho do gráfico, lidos de uma só vez depois de a largura
+            estabilizar (15/12/2026). De volta do mapa, o gráfico desenha primeiro na largura inicial (900 px, raio máximo 26) e
+            redesenha na largura medida (raio máximo 34): as marcas de mesmo valor são atualizadas no lugar, e as outras saem da
+            tela. O evaluate_all acha as marcas e só depois as lê, em duas idas ao navegador, e pegou os dois desenhos
+            ([[200000, 22.18], [50000, 11.09], [20000, 5.36]]: as duas primeiras do raio máximo 34; a terceira, do 26, já fora da
+            tela). Vale quando cada gráfico está desenhado na largura que tem e duas leituras seguidas são iguais."""
+            anterior = None
+            for _ in range(40):
+                atual = area.evaluate(LEGENDA_DO_GRAFICO)
+                na_largura = bool(atual["larguras"]) and all(desenho == max(280, medida) for medida, desenho in atual["larguras"])
+                if na_largura and atual == anterior:
+                    return atual["marcas"]
+                anterior = atual
+                page.wait_for_timeout(250)
+            raise AssertionError("a largura do gráfico não estabilizou: " + json.dumps(anterior))
 
         def alcancaveis(pontos):
             """Ids dos pontos em que o clique cai no próprio canvas (sem legenda, controle, pergunta ou conversa por cima)."""
@@ -499,8 +523,9 @@ def main():
         expect(fora_do_grafico).to_contain_text("Não avaliáveis")
         expect(fora_do_grafico).to_contain_text("no mapa, o município aparece no lugar dele")
         # A legenda de tamanho na proporção exata (25/10/2026): a área de cada referência proporcional à população dela, sem
-        # nenhuma abaixo do mínimo visível (desenhada maior do que a área dela).
-        marcas = area.get_by_test_id("analise-legenda-tamanho-item").evaluate_all("els => els.map(e => [+e.dataset.valor, +e.dataset.raio])")
+        # nenhuma abaixo do mínimo visível (desenhada maior do que a área dela). Lida com a largura do gráfico estável, de uma só
+        # vez (15/12/2026).
+        marcas = legenda_do_grafico()
         assert len(marcas) >= 2 and all(raio >= 4 - 0.005 for _, raio in marcas), marcas
         assert all(abs((r1 / r2) ** 2 - v1 / v2) < 0.02 * (v1 / v2) for v1, r1 in marcas for v2, r2 in marcas), marcas
         aperta(area.get_by_test_id("analise-desenho-mapa"))
@@ -510,6 +535,8 @@ def main():
         assert not ponto_bv["vazada"] and not ponto_bv["esmaecido"], ponto_bv
         confere_quintis(roraima, ids_rr, estado)
         expect(area.get_by_test_id("analise-fora-do-grafico")).to_have_count(0)  # só o mapa à vista: todos estão nele
+        # A do mapa não depende da largura (raio máximo fixo de 16 px, mínimo de 2,5 px, e o máximo da população vem do motor):
+        # desenhado o mapa, ela não muda, e a leitura das marcas não pega dois desenhos.
         marcas = mapa.get_by_test_id("mapa-legenda-tamanho-item").evaluate_all("els => els.map(e => [+e.dataset.valor, +e.dataset.raio])")
         assert len(marcas) >= 2 and all(raio >= 2.5 - 0.005 for _, raio in marcas), marcas
         assert all(abs((r1 / r2) ** 2 - v1 / v2) < 0.02 * (v1 / v2) for v1, r1 in marcas for v2, r2 in marcas), marcas
