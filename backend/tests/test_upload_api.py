@@ -1,12 +1,13 @@
 """Testa a importação HTTP real, inclusive formatos CSV, XLSX e XLS."""
 import io
 import json
+from pathlib import Path
 
 import pytest
 from fastapi.testclient import TestClient
 from openpyxl import Workbook
 
-from main import app
+from main import VERSAO, app
 
 
 client = TestClient(app)
@@ -115,3 +116,12 @@ def test_health_before_file_upload():
     response = client.get("/api/health")
     assert response.status_code == 200
     assert response.json()["status"] == "ok"
+
+
+def test_versao_do_servico_e_a_da_interface():
+    """A versão 1.0.0 (15/12/2026; antes, 0.1.0) é a mesma no serviço, em /api/health e na descrição da API, e na interface
+    (frontend/package.json; a do rodapé é conferida com ele em frontend/tests/paginaUnica.test.mjs)."""
+    pacote = json.loads((Path(__file__).resolve().parents[2] / "frontend" / "package.json").read_text(encoding="utf-8"))
+    assert pacote["version"] == VERSAO == "1.0.0"
+    assert client.get("/api/health").json() == {"status": "ok", "llm": False, "version": "1.0.0"}
+    assert app.version == "1.0.0"

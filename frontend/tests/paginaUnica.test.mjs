@@ -266,3 +266,15 @@ test('painel Colunas: o exemplo do campo dos trabalhadores não traz uma palavra
   assert.ok(colunas.includes('placeholder="Por exemplo: enfermeiros" value={escolhas.objeto}'));
   assert.ok(!/placeholder="[^"]*m[ée]dic/i.test(colunas));
 });
+
+test('rodapé (15/12/2026): "Versão 1.0.0", a mesma do package.json, e o link "Código-fonte (AGPL 3.0)" para o repositório', () => {
+  // Antes, "Protótipo experimental v0.1", sem link. A versão do serviço (backend/main.py, VERSAO) é conferida com o mesmo
+  // package.json no pytest (test_upload_api.py), e o rodapé desenhado, no roteiro de navegador ui_hospedagem.py.
+  const pacote = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'));
+  assert.equal(P.VERSAO, pacote.version);
+  assert.equal(P.VERSAO, '1.0.0');
+  assert.equal(P.CODIGO_FONTE, 'https://github.com/gustavohoff1987/Teste-Agente');
+  const app = readFileSync(new URL('../src/App.tsx', import.meta.url), 'utf8');
+  assert.ok(app.includes('<p>{NOME_OFICIAL} · Versão {VERSAO} · <a data-testid="pagina-codigo-fonte" href={CODIGO_FONTE} target="_blank"'));
+  assert.ok(!app.includes('Protótipo experimental'));
+});

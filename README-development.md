@@ -649,7 +649,9 @@ serviço por HTTPS noutro endereço.
   serviço) recarrega com o aviso de sempre, distinto de A. F. Os erros de validação mostram a mensagem própria, sem "(HTTP
   nnn)" no fim (antes, com o código). G. Novas tentativas automáticas a 5, 10, 20, 40, 60 e 120 s, em pausa com a aba oculta,
   o botão "Tentar novamente" e o aviso "Conexão restabelecida." quando o serviço volta. A consulta da sessão a cada 30 s não
-  mudou. O título da página e o rodapé trazem o nome oficial completo.
+  mudou. O título da página e o rodapé trazem o nome oficial completo. Desde 15/12/2026, o rodapé traz também "Versão
+  1.0.0" (a mesma do serviço, em `/api/health`, e de `frontend/package.json`) e o link "Código-fonte (AGPL 3.0)", para o
+  repositório, numa nova aba; antes, "Protótipo experimental v0.1", sem link.
 - **Sessões:** continuam em memória, sem banco. Os resultados guardados têm teto de 32 MiB por sessão e de 128 MiB no total,
   em JSON (antes, 256 MiB): no CI, com as sessões no teto antigo e dois XLSX de 15 MB ao mesmo tempo, a memória chegou a 89,6%
   dos 2 GiB; com o teto novo, a 72,7%. No teto, o gráfico é calculado e mostrado, sem a referência para a conversa, e nenhuma

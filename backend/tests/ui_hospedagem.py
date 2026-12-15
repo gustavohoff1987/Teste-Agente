@@ -6,6 +6,8 @@ CORS, como em https://gustavohoff1987.github.io/Teste-Agente/ e o Cloud Run. Con
 - as fichas metodológicas em PDF do Detector e do Simulador (AJ-03, 18/11/2026), servidas com a página, sob o mesmo caminho;
 - o título com o nome oficial completo e a separação imperceptível: os pedidos ao serviço respondem, inclusive os que levam
   o cabeçalho da sessão (com a pré-verificação do CORS);
+- o rodapé com a versão e o link "Código-fonte (AGPL 3.0)" para o repositório, numa nova aba (15/12/2026; antes,
+  "Protótipo experimental v0.1", sem link); o link não pede nada de fora;
 - a base do Brasil, o gráfico dos estados (JSON do motor) e o CSV da análise em exibição;
 - o modelo de planilha (XLSX) baixado do serviço por outro endereço;
 - no serviço: a documentação da API desligada (/docs, /redoc, /openapi.json) e o CORS só para a origem da página.
@@ -45,6 +47,16 @@ def main():
                 recusados.append((pedido.url, pedido.failure)))
         page.goto(URL)
         expect(page).to_have_title("Agente Diagnóstico Territorial da Força de Trabalho na Saúde")
+        # O rodapé (15/12/2026): a versão e o link do código-fonte, numa nova aba.
+        rodape = page.get_by_test_id("pagina-rodape")
+        expect(rodape).to_contain_text("Agente Diagnóstico Territorial da Força de Trabalho na Saúde · Versão 1.0.0 · "
+                                       "Código-fonte (AGPL 3.0)")
+        expect(rodape).not_to_contain_text("Protótipo")
+        codigo = rodape.get_by_test_id("pagina-codigo-fonte")
+        expect(codigo).to_have_text("Código-fonte (AGPL 3.0) (abre numa nova aba)")
+        expect(codigo).to_have_attribute("href", "https://github.com/gustavohoff1987/Teste-Agente")
+        expect(codigo).to_have_attribute("target", "_blank")
+        expect(codigo).to_have_attribute("rel", "noopener noreferrer")
         expect(page.get_by_role("dialog", name=PRIVACIDADE)).to_be_visible()
 
         # Recursos estáticos: todos sob o caminho da página, servidos sem erro; a fonte embutida carregou.
@@ -119,7 +131,8 @@ def main():
         assert not recusados, recusados
         assert not falhas, falhas
         browser.close()
-    print(f"HOSPEDAGEM PASS: recursos e fichas metodológicas sob {BASE}, fonte embutida, nome oficial no título, serviço noutro endereço com "
+    print(f"HOSPEDAGEM PASS: recursos e fichas metodológicas sob {BASE}, fonte embutida, nome oficial no título, rodapé com a versão e o "
+          "código-fonte, serviço noutro endereço com "
           "CORS (base, gráfico com a sessão, CSV e o modelo XLSX), documentação da API desligada e CORS só da origem da página.")
 
 

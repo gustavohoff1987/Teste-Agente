@@ -35,6 +35,33 @@ cumprir uma das três opções. Para conferir antes do push: `python .github/scr
 
 ## Entradas
 
+### 2026-12-15 · Versão 1.0.0: o rodapé com a versão e o link do código-fonte, e a mesma versão no serviço
+- **Classificação (regra 1):** item 5 do pedido do responsável pelo produto de 15/12/2026, na preparação da versão 1.0.0 (com o
+  `CITATION.cff` e o README). Decorre do pedido (escopo). Compatibilidade: a SPEC não trata do rodapé da página, da versão do
+  sistema nem de um link para o código-fonte, e nenhuma divergência aprovada trata deles; o nome oficial no título e no rodapé
+  (entrada de 01/11/2026, hospedagem) continua. **Mudança prevista.**
+- **Antes:** o rodapé da página dizia "Agente Diagnóstico Territorial da Força de Trabalho na Saúde · Protótipo experimental
+  v0.1", sem link; o serviço informava a versão 0.1.0 em `/api/health` (`"version": "0.1.0"`) e na descrição da API
+  (`/openapi.json`, quando ligada); `frontend/package.json` estava na versão 0.1.0.
+- **Agora:**
+  - o rodapé diz "Agente Diagnóstico Territorial da Força de Trabalho na Saúde · Versão 1.0.0 · Código-fonte (AGPL 3.0)", e
+    "Código-fonte (AGPL 3.0)" é um link para o repositório (https://github.com/gustavohoff1987/Teste-Agente), aberto numa nova
+    aba (`rel="noopener noreferrer"`, com "(abre numa nova aba)" para leitores de tela), no turquesa de texto e sublinhado, como
+    os outros links da página (`.pagina-rodape a`, em `styles.css`);
+  - a versão vem de uma constante só em cada lado: `VERSAO` e `CODIGO_FONTE` em `frontend/src/paginaUnica.ts`, e `VERSAO` em
+    `backend/main.py`, usada em `/api/health` (`"version": "1.0.0"`) e na descrição da API;
+  - `frontend/package.json` e `frontend/package-lock.json` na versão 1.0.0.
+- **Permanece:** o nome oficial no rodapé e no título; o tom de apoio do texto do rodapé, que continua fora da impressão;
+  `status` e `llm` em `/api/health`; a documentação da API desligada na imagem de produção; nenhum recurso de fora é pedido pela
+  página (o link só é seguido quando a pessoa o aciona); nenhum cálculo, dado, resposta do motor ou texto da análise muda.
+- **Motivo:** pedido do responsável pelo produto de 15/12/2026 (itens 3 a 5): a versão 1.0.0 identificada na interface, no
+  serviço, no `CITATION.cff` e no README, e o acesso ao código-fonte sob a AGPL 3.0 a partir da página.
+- **Documentação e testes:** `README-development.md` ("Hospedagem: Cloud Run e GitHub Pages", o rodapé); testes:
+  `frontend/tests/paginaUnica.test.mjs` (a versão do rodapé igual à do `package.json`, o endereço do repositório e o texto do
+  rodapé em `App.tsx`), `backend/tests/test_upload_api.py` (`test_versao_do_servico_e_a_da_interface`: `/api/health` e a
+  descrição da API com a versão do `package.json`) e o roteiro de navegador `backend/tests/ui_hospedagem.py` (o rodapé
+  desenhado, com o link, o endereço e a nova aba, nas suítes `conteiner` e `conteiner-raiz`).
+
 ### 2026-11-19 · PA-02: a página que espera o servidor ligar — os pedidos esperam a partida, e os que só leem ou calculam se repetem depois de uma falha de rede
 - **Classificação (regra 1):** PA-02 do comando de partida do responsável (19/11/2026). Decorre do pedido (escopo).
   Compatibilidade: a SPEC não trata da indisponibilidade do serviço inteiro nem da partida da plataforma, leitura já registrada

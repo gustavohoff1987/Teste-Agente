@@ -4,6 +4,12 @@
 // organizam o que o backend devolveu e o que a pessoa escolheu. Sem importações: os testes unitários
 // (frontend/tests/paginaUnica.test.mjs) transpilam este arquivo sozinho.
 
+/** A versão no rodapé da página (15/12/2026; antes, "Protótipo experimental v0.1"): a mesma de frontend/package.json e do
+ * serviço (VERSAO, em backend/main.py, que /api/health informa), conferidas pelos testes. */
+export const VERSAO = "1.0.0";
+/** O repositório do código-fonte, sob a AGPL 3.0, no link "Código-fonte (AGPL 3.0)" do rodapé (15/12/2026). */
+export const CODIGO_FONTE = "https://github.com/gustavohoff1987/Teste-Agente";
+
 /** Limite do arquivo enviado (01/11/2026; antes, 30 MB): 15 MB, 15.000.000 bytes, o mesmo conferido pelo backend
  * (carga.MAX_UPLOAD_BYTES), que recusa o arquivo maior por conta própria. */
 export const LIMITE_DO_ARQUIVO = 15_000_000;

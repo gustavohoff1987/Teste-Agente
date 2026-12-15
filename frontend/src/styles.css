@@ -269,6 +269,8 @@ summary:focus-visible, textarea:focus-visible { outline: 3px solid var(--cor-foc
 .pagina-principal { width: 100%; max-width: 1920px; margin: 0 auto; padding: 12px 20px 24px; min-width: 0; }
 .pagina-rodape { width: 100%; max-width: 1920px; margin: 24px auto 0; padding: 16px 20px 24px; border-top: 1px solid var(--cor-borda); font-size: 13px;
   color: var(--cor-texto-apoio); }
+/* O link "Código-fonte (AGPL 3.0)" do rodapé (15/12/2026), como os outros links da página: turquesa de texto e sublinhado. */
+.pagina-rodape a { color: var(--cor-destaque-texto); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
 
 .main-navigation { display: flex; flex-wrap: wrap; justify-content: flex-start; gap: 10px; align-items: stretch; margin: 0; }
 

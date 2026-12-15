@@ -15,7 +15,7 @@ import { NOME_OFICIAL } from "./conexao";
 import { endSession, sessionFetch as fetch, trackSession, updateContextRevision } from "./conversationSession";
 import { ROTULOS_DO_BRASIL, analiseAnterior, contextoDaPlanilha, csvDaResposta, desfechoSemArea, disponibilidadeDaPlanilha,
   escolhasIniciais, horaDe, mapeamentoDaConversa, mapeamentoDaPlanilha, pendenciasDasColunas, premissasDaPlanilha, recusaDoArquivo,
-  totalDaPlanilha,
+  totalDaPlanilha, CODIGO_FONTE, VERSAO,
   registrarEstado, resultadoDaSessao, resumoDaFonte,
   type AnaliseGuardada, type ContextoDoGrafico, type DesfechoDoPedido, type EscolhasDaPlanilha, type EstadoSalvo, type FonteDados,
   type PedidoDoChat, type Rotulo, type Rotulos } from "./paginaUnica";
@@ -474,8 +474,9 @@ function App() {
       displayedResultId={resultadoDaSessao(estadoEmExibicao)} onEscolherFonte={onEscolherFonte} onPedido={onPedido}
       onAnaliseAnterior={analiseAnteriorDaConversa}
       erroDaFonte={preparo?.tipo === "brasil" && !preparo.lendo ? preparo.erro : ""}/>
-    <footer className="pagina-rodape no-print">
-      <p>{NOME_OFICIAL} · Protótipo experimental v0.1</p>
+    <footer className="pagina-rodape no-print" data-testid="pagina-rodape">
+      <p>{NOME_OFICIAL} · Versão {VERSAO} · <a data-testid="pagina-codigo-fonte" href={CODIGO_FONTE} target="_blank"
+        rel="noopener noreferrer">Código-fonte (AGPL 3.0)<span className="sr-only"> (abre numa nova aba)</span></a></p>
     </footer>
   </div>;
 }

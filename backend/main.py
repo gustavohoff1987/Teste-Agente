@@ -154,7 +154,10 @@ def _documentacao_da_api() -> dict:
     return {}
 
 
-app = FastAPI(title="Agente Diagnóstico Territorial — Teste", version="0.1.0", lifespan=_lifespan, **_documentacao_da_api())
+# A versão do serviço (15/12/2026; antes, 0.1.0): a mesma da interface (frontend/package.json e o rodapé da página), em
+# /api/health e na descrição da API; os testes conferem que as duas andam juntas.
+VERSAO = "1.0.0"
+app = FastAPI(title="Agente Diagnóstico Territorial — Teste", version=VERSAO, lifespan=_lifespan, **_documentacao_da_api())
 # Proteção de carga (carga.py): tamanho do pedido, vagas das operações pesadas e pedidos por sessão. Acrescentada antes do
 # CORS, fica por dentro dele: as recusas (413 e 503 com `ocupado`) chegam ao navegador com os cabeçalhos do CORS. O
 # aquecimento da partida passa direto.
@@ -864,7 +867,7 @@ def download_recommended_structure() -> Response:
 
 @app.get("/api/health")
 def health() -> dict:
-    return {"status": "ok", "llm": False, "version": "0.1.0"}
+    return {"status": "ok", "llm": False, "version": VERSAO}
 
 
 @app.get("/api/brazil/source")
