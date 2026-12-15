@@ -130,42 +130,15 @@ For a reproducible analysis, record the source commit or released software versi
 
 For an archived research release, the version-specific DOI should identify the exact snapshot underlying reported results. A concept DOI can additionally identify the evolving software project across releases.
 
-## 7. Installation and deployment
+## 7. Online access and cloud deployment
 
-Requirements: Python 3.11 or later and Node.js 20 or later, as documented for the implementation. From a local checkout of the intended source version:
+**Access the application:** [https://diagnostico-territorial.github.io/](https://diagnostico-territorial.github.io/)
 
-**Terminal 1 — analytical service**
+The Territorial Diagnostic Agent is deployed as a web-based research tool. Users can access the application directly through a web browser, without installing software, configuring a local server or providing their own language-model API credentials. The public interface is currently available in Portuguese.
 
-```bash
-cd backend
-python -m venv .venv
-# Linux/macOS:
-source .venv/bin/activate
-# Windows PowerShell (instead of the previous line):
-# .venv\Scripts\Activate.ps1
-pip install -r requirements.txt
-uvicorn main:app --reload --port 8000
-```
+The production architecture separates the frontend, hosted on GitHub Pages, from the containerised analytical backend, hosted on Google Cloud Run. The backend exposes the analytical services through a FastAPI interface and executes the deterministic methods, including the Signal Detector and Scenario Simulator. The optional Gemini integration supports governed conversational interaction without replacing the analytical engine.
 
-**Terminal 2 — web interface**
-
-```bash
-cd frontend
-npm ci
-npm run dev
-```
-
-Open `http://localhost:5173`. The development interface forwards API requests to the local analytical service. The default local API documentation is at `http://localhost:8000/docs`, when enabled.
-
-To inspect the versioned dataset's integrity, run from the repository root:
-
-```bash
-python backend/brazil_data.py diagnostico
-```
-
-Gemini is optional. To enable it locally, copy [backend/.env.example](backend/.env.example) to `backend/.env` and configure `GEMINI_API_KEY`. Do not commit credentials.
-
-The analytical service is containerised using the [Dockerfile](Dockerfile) and deployed on Google Cloud Run, with the interface hosted on GitHub Pages. Contributors should follow the repository's verification and continuous integration policies. The public web application is a separately deployed instance and need not match a future archived release.
+For scientific reproducibility and independent deployment, the repository provides the source code, versioned reference data, dependency definitions, automated tests and Docker-based deployment configuration. The public service may evolve independently of an archived research release; analyses intended for replication should identify the exact software and data versions.
 
 ## 8. Scope and limitations
 
