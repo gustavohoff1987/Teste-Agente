@@ -6,8 +6,8 @@ ficam em `.local/`, ignorada pelo Git; não houve publicação dos arquivos.
 
 > **Atualização de 13/10/2026.** Desde o commit `a202be1` (12/10/2026), os dois arquivos
 > originais estão versionados na raiz do repositório. As menções a fontes fora do
-> Git refletem a situação de 10/10/2026. A política vigente está no README, em
-> [Política dos dados do Brasil](../README.md#política-dos-dados-do-brasil); as cópias
+> Git refletem a situação de 10/10/2026. A política vigente está no `README-development.md`, em
+> [Política dos dados do Brasil](../README-development.md#política-dos-dados-do-brasil); as cópias
 > instaladas continuam em `.local/`, ignorada pelo Git.
 
 > **Atualização do Bloco 2, Etapa 2 (13/10/2026).** O backend passou a ler diretamente os dois
@@ -229,7 +229,8 @@ base tem os 5.570 da fonte (Boa Esperança do Norte/MT não está nela).
 em 19/10/2026, com o pedido de integrar a contagem estadual à base. A aba "Estados" traz o título "MÉDICOS
 ÚNICOS POR ESTADO", o subtítulo "Contagem distinta de chaves dentro da UF e competência — NÃO soma de
 municípios" e uma tabela larga: uma linha por competência e uma coluna por UF. A planilha não fica
-versionada; a procedência é a mesma das demais fontes (README, ponto 9).
+versionada; a procedência é a mesma das demais fontes (`README-development.md`, ponto 9 de "Origem,
+integridade e coordenadas").
 
 **Conversão.** `backend/build_state_source.py` confere a estrutura e grava os mesmos valores, sem somar,
 estimar ou corrigir, em `Dados_Estados_Brasil.csv` (`uf;periodo_ano;periodo_mes;categoria_profissional;contagem`,
@@ -258,7 +259,7 @@ do estado conta uma vez no estado, e quem atua em mais de um estado conta em cad
   possível dupla contagem.
 
 Limites: a comparabilidade temporal é premissa do perfil, não comprovação metodológica da
-fonte (procedência no README, ponto 9). O mesmo vale para o
+fonte (procedência no `README-development.md`, ponto 9 de "Origem, integridade e coordenadas"). O mesmo vale para o
 referencial SIRGAS 2000, que não certifica o datum original. Outro referencial informado para esta base, inclusive o
 WGS 84 (aceito nas planilhas desde 22/10/2026), é recusado com o motivo: usá-lo exigiria transformação, que não existe
 (RQ-DAD-27). As duas premissas de distância só
@@ -360,7 +361,8 @@ python backend/tests/ui_smoke.py
 > **Atualização (15/10/2026):** esses quatro roteiros usam a interface anterior ao redesenho
 > conversacional e foram movidos para `backend/tests/legado/`. O README de lá traz o mapa do que
 > cobriam e das lacunas. As verificações vigentes, inclusive com a base Brasil versionada, rodam
-> no CI e pelo executor `backend/tests/run_ui_checks.py` (ver a seção "Testes" do README).
+> no CI e pelo executor `backend/tests/run_ui_checks.py` (ver a seção
+> [Testes](../README-development.md#testes) do `README-development.md`).
 
 Os testes gerais usam fontes sintéticas e não precisam do catálogo real. Os testes
 reais são opt-in e comparam os hashes dos originais antes e depois. O teste de upload

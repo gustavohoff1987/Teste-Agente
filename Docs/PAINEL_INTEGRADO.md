@@ -71,8 +71,8 @@ Multipart, no padrão de `/api/analyze`:
 | `context_revision` | Revisão do contexto da sessão (a mesma da conversa). Na página única, decide se o resultado é gravado na sessão; nas rotas 2 a 5, aceita e não usada (nada é gravado). |
 | `X-ADT-Session` | Cabeçalho opcional, só na rota 1: registra o evento de sessão `CONFIRMACAO`, como `/api/analyze`; na página única, grava também o resultado (seção "Sessão"). |
 
-Recusas da proteção de carga (desde 01/11/2026; `backend/carga.py` e README, "Hospedagem"), nas cinco rotas (a rota 5 desde
-06/11/2026, também entre as operações pesadas), como em
+Recusas da proteção de carga (desde 01/11/2026; `backend/carga.py` e `README-development.md`, "Hospedagem: Cloud Run e GitHub
+Pages"), nas cinco rotas (a rota 5 desde 06/11/2026, também entre as operações pesadas), como em
 `/api/inspect`, `/api/preflight`, `/api/analyze` e `/api/brazil/description`: o pedido acima de 15 MB mais 2 MiB de formulário
 → 413 "Arquivo acima do limite de 15 MB; nenhum dado foi analisado.", antes de qualquer leitura; sem vaga para a operação
 pesada (2 ao mesmo tempo, fila de 8, espera de até 20 s) ou com 6 pedidos da mesma sessão em andamento → 503 com

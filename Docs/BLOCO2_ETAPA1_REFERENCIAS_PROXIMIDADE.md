@@ -344,7 +344,7 @@ Limitações:
 - um arquivo importado precisa permanecer no disco durante a sessão, porque cada pré-exame o
   reenvia (comportamento preexistente);
 - a procedência e a autorização de redistribuição da base Brasil, então pendentes, foram registradas
-  em 02/11/2026 (README, "Política dos dados do Brasil").
+  em 02/11/2026 (`README-development.md`, "Política dos dados do Brasil").
 
 ## 13. Pendências para a Etapa 2
 

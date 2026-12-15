@@ -14,8 +14,8 @@ interface do GitHub. O agente nunca aprova execuções pendentes, nem pela API.
    seção F). Com as sessões em memória e mínimo 0 instâncias, uma sessão pode se perder antes do prazo, e a interface avisa.
 2. **Política dos dados do Brasil: resolvida em 02/11/2026.** A caracterização das bases (agregados de natureza pública, sem
    dados pessoais ou sensíveis), a procedência (dados oficiais do Ministério da Saúde, com extração autorizada), a natureza
-   (agregados por território e competência, redistribuição permitida) e o repositório público estão no README ("Política dos
-   dados do Brasil"). Os workflows protegidos param se o repositório não estiver público.
+   (agregados por território e competência, redistribuição permitida) e o repositório público estão no
+   `README-development.md` ("Política dos dados do Brasil"). Os workflows protegidos param se o repositório não estiver público.
 3. **Varredura de segredos e proteção de push do GitHub: ativadas pelo responsável em 02/11/2026.** Conferidas com o `gh`, só
    em leitura: `secret_scanning` e `secret_scanning_push_protection` ativados, nenhum alerta aberto. Seguem desativados, como
    opcionais, os padrões genéricos, a verificação de validade e as atualizações de segurança do Dependabot (Settings → Code

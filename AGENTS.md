@@ -13,9 +13,9 @@ documentação e os textos da interface em português do Brasil.
   fazer; o registro conta o que ele passou a fazer, quando e como.
 - **Antes de codar, classifique cada item do pedido pela leitura, não por testes.** Com vários itens,
   classifique todos de uma vez, no início.
-  1. Leia o pedido e o documento que descreve a área afetada (`README.md` ou `Docs/...`), que dizem
-     o que o sistema faz hoje. **Sem mudança de comportamento**, siga para o código **sem consultar a
-     SPEC**; o commit leva a linha `Comportamento: sem alteração — <motivo>`.
+  1. Leia o pedido e o documento que descreve a área afetada (`README-development.md` ou `Docs/...`),
+     que dizem o que o sistema faz hoje. **Sem mudança de comportamento**, siga para o código
+     **sem consultar a SPEC**; o commit leva a linha `Comportamento: sem alteração — <motivo>`.
   2. **Com mudança de comportamento**, leia a SPEC (`IMPLEMENTATION_SPEC.md`) e as divergências já
      aprovadas no registro de comportamento e aplique dois testes:
      - **escopo:** a mudança decorre do pedido ou do item da SPEC que está sendo implementado?
@@ -38,8 +38,8 @@ documentação e os textos da interface em português do Brasil.
 - No **mesmo commit** da mudança:
   - acrescente uma entrada em [`Docs/REGISTRO_DE_COMPORTAMENTO.md`](Docs/REGISTRO_DE_COMPORTAMENTO.md),
     seguindo o modelo do próprio arquivo;
-  - atualize o documento que descreve aquele comportamento (`README.md` ou `Docs/...`). Se nenhum
-    documento o descreve, crie a seção.
+  - atualize o documento que descreve aquele comportamento (`README-development.md` ou `Docs/...`). Se
+    nenhum documento o descreve, crie a seção.
 - Se o commit altera arquivos do produto **sem** mudar comportamento, escreva na mensagem a linha
   `Comportamento: sem alteração — <motivo>`.
 - Nenhum documento pode continuar afirmando algo que o código deixou de fazer.
@@ -59,7 +59,7 @@ documentação e os textos da interface em português do Brasil.
 - Testes com dados reais são somente leitura. Eles conferem os hashes antes e depois.
 - Nenhum arquivo, linha, registro individual, identificador, nome de campo ou credencial vai para o provedor de IA.
   Só vão a mensagem triada, a janela da conversa triada, estados técnicos e os resultados agregados exibidos na tela
-  (decisão de 26/10/2026; README, "Política dos dados do Brasil", e Adendo PAR-20261026 da SPEC).
+  (decisão de 26/10/2026; `README-development.md`, "Política dos dados do Brasil", e Adendo PAR-20261026 da SPEC).
 
 ## 3. Testes
 
@@ -134,7 +134,8 @@ No Windows, rode o pytest com `PYTHONUTF8=1` e uma pasta temporária gravável (
   - `serve_*.py` e `prepare_*.py`: servidores e catálogos de teste.
   - `bench_*.py`: medições de tempo, fora do CI.
   - `legado/`: roteiros obsoletos, que não rodam.
-- `README.md`, `Docs/` e [`Docs/REGISTRO_DE_COMPORTAMENTO.md`](Docs/REGISTRO_DE_COMPORTAMENTO.md): documentação.
+- `README.md` (apresentação científica, em inglês), `README-development.md` (README técnico e histórico), `Docs/` e
+  [`Docs/REGISTRO_DE_COMPORTAMENTO.md`](Docs/REGISTRO_DE_COMPORTAMENTO.md): documentação.
 - `.github/workflows/ci.yml` e `.github/scripts/verificar_governanca.py`: CI e governança.
 - Implantação (Cloud Run + GitHub Pages, desde 01/11/2026): `Dockerfile`, `.dockerignore` e `backend/requirements-conteiner.txt`
   (a imagem); `.github/workflows/` `validacao-gemini-real.yml`, `imagem.yml` e `teste-gatilho.yml`, só por etiqueta e só com
