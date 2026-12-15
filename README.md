@@ -4,7 +4,7 @@
 
 *Agente Diagnóstico Territorial da Força de Trabalho na Saúde*
 
-[Web application (Portuguese)](https://diagnostico-territorial.github.io/) · [Methodological specification](IMPLEMENTATION_SPEC.md) · [Technical documentation](Docs/) · [Development history](README-development.md) · [License: GNU AGPL v3](LICENSE)
+[Web application (Portuguese)](https://diagnostico-territorial.github.io/) · [License: GNU AGPL v3](LICENSE)
 
 **Research software — evolving implementation.** This README describes the source snapshot based on [commit `6d0c6cbf`](https://github.com/gustavohoff1987/Teste-Agente/commit/6d0c6cbfdafe4f5b4729b371388edca07ad64c3a) of the `implantacao/cloud-run-pages` branch (19 November 2026). It does not designate a formally released version or claim complete scientific validation. The live application may evolve independently of this snapshot.
 
@@ -22,7 +22,7 @@ The analytical approach is multidimensional: workforce availability, distributio
 
 Equity orientation means making differences between territories visible, enabling contextual comparisons and identifying potential vulnerabilities. It does not imply that equal workforce density is necessarily equitable or that observed differences alone establish inequity. Assessments of need require additional demographic, epidemiological, socioeconomic and service-access information.
 
-The implementation is guided by the methodological and semantic contracts in [Implementation Specification v1.2.4](IMPLEMENTATION_SPEC.md). This specification defines analytical capabilities, data requirements, governance, output representation, uncertainty and traceability. The present software uses these contracts as a reference; its physical architecture and interface have evolved independently. Documented departures from the specification, including those governing the signal detector and scenario simulator, are recorded in the [behaviour register](Docs/REGISTRO_DE_COMPORTAMENTO.md).
+The implementation is guided by methodological and semantic contracts that define analytical capabilities, data requirements, governance, output representation, uncertainty and traceability. The physical architecture and interface have evolved independently of these contracts. The signal detector and scenario simulator operate under specific, documented methodological provisions.
 
 Key methodological principles are:
 
@@ -58,8 +58,6 @@ flowchart TD
 
 The language model is not the analytical engine. Numerical results, rankings, classifications and comparisons originate in deterministic routines, not in free-form model generation. The local dialogue manager and fidelity checks constrain conversational outputs to supported analytical results and documented explanations. Core analytical functions operate without a Gemini API key; open-ended language interpretation and assisted wording depend on optional provider availability.
 
-See [governed dialogue](Docs/DIALOGO_GOVERNADO.md), [integrated conversational interface](Docs/INTERFACE_CONVERSACIONAL_INTEGRADA.md) and [semantic bridge](Docs/SEMANTIC_BRIDGE_ADAPTACOES.md).
-
 ## 4. Analytical capabilities
 
 The current code includes the following capabilities. Availability depends on the source data, selected territories, valid fields and analytical prerequisites.
@@ -77,21 +75,19 @@ Two complementary tools extend the exploratory framework:
 
 ### Territorial Signal Detector
 
-The [Signal Detector](Docs/DETECTOR_DE_SINAIS.md) evaluates a catalogue of 12 signals. Examples include persistent low availability, unusual changes, decline and loss relative to a reference. Where applicable, calibration uses historical observations from territories with similar workforce size and comparable observation intervals; fixed criteria are identified separately. Each date is evaluated using information available before that date.
+The Signal Detector evaluates a catalogue of 12 signals. Examples include persistent low availability, unusual changes, decline and loss relative to a reference. Where applicable, calibration uses historical observations from territories with similar workforce size and comparable observation intervals; fixed criteria are identified separately. Each date is evaluated using information available before that date.
 
 Alert levels describe the configured signal and its criterion, not clinical severity, unmet need or a policy priority. When the available historical evidence is insufficient, the tool reports that limitation. The highest eligible alert is used to summarise a territory; the signals are not added into a composite equity score.
 
 ### Territorial Scenario Simulator
 
-The [Scenario Simulator](Docs/SIMULADOR_DE_CENARIOS.md) examines conditional changes in workforce availability under alternative assumptions. It distinguishes observed values, a baseline scenario and explicitly specified additions or reductions in workforce.
+The Scenario Simulator examines conditional changes in workforce availability under alternative assumptions. It distinguishes observed values, a baseline scenario and explicitly specified additions or reductions in workforce.
 
 Candidate baseline methods are evaluated through historical backtesting using rolling origins. Where evidence supports it, the simulator reports an empirically assessed range; otherwise, it signals insufficient evidence or uses a simpler baseline. The tool also supports comparisons with references and conditional calculations to reach a hypothetical target.
 
 **Scenarios are not forecasts or staffing recommendations.** Their interpretation is conditional on the selected method, assumptions, available history and intervention parameters.
 
 The repository also contains turnover/cohort analysis routines and interface components. Their valid use requires appropriate longitudinal person-level identifiers and cohort definitions. The bundled aggregate Brazilian data do not support individual-level turnover estimation; turnover is therefore not presented as an established analytical finding of this dataset.
-
-Further methodological detail is available in [Detector and Simulator V3](Docs/DETECTOR_E_SIMULADOR_V3.md) and [V2.2](Docs/DETECTOR_E_SIMULADOR_V2_2.md).
 
 ## 5. Data sources and processing
 
@@ -107,7 +103,7 @@ The reference dataset contains aggregated counts of medical doctors at 22 observ
 
 The Brazilian Institute of Geography and Statistics (Instituto Brasileiro de Geografia e Estatística, IBGE) is the source of municipal geographic coordinates, territorial identifiers and underlying population data. Municipal population estimates used as denominators are obtained from the Brazilian Ministry of Health's population estimates series, coordinated by RIPSA and based on IBGE data, accessed through TabNet on 13 November 2026.
 
-Professionals may work in more than one municipality or state. Consequently, counts from different territorial units cannot be added and interpreted as distinct persons without an appropriate deduplication method. National and state counts are read from their own sources. Population-denominator assumptions and missing-data treatment are described in the [territorial scope documentation](Docs/ABRANGENCIA_TERRITORIAL.md) and [Brazil data validation record](Docs/DADOS_BRASIL_VALIDACAO.md).
+Professionals may work in more than one municipality or state. Consequently, counts from different territorial units cannot be added and interpreted as distinct persons without an appropriate deduplication method. National and state counts are read from their own sources. Population-denominator assumptions and missing-data treatment are documented.
 
 The [data manifest](dados/brasil/manifesto.json) records the version, file sizes and SHA-256 hashes. The backend checks these before using the bundled sources and rejects a mismatching version rather than silently substituting other data.
 
@@ -126,10 +122,9 @@ The repository includes automated tests, documented analytical checks and reprod
 | Backend analytical and API tests | [backend/tests/](backend/tests/) |
 | Frontend tests and build checks | [frontend/tests/](frontend/tests/) |
 | Browser journeys and integration checks | [run_ui_checks.py](backend/tests/run_ui_checks.py) |
-| Automated CI and governance checks | [ci.yml](.github/workflows/ci.yml), [AGENTS.md](AGENTS.md) |
-| Brazil dataset validation and integrity | [validation record](Docs/DADOS_BRASIL_VALIDACAO.md), [manifest](dados/brasil/manifesto.json) |
+| Automated CI and governance checks | [ci.yml](.github/workflows/ci.yml) |
+| Brazil dataset validation and integrity | [data manifest](dados/brasil/manifesto.json) |
 | Signal calibration and simulator backtesting | [calibrar_detector.py](scripts/calibrar_detector.py), [calibrar_simulador.py](scripts/calibrar_simulador.py) |
-| Integration and deployment evidence | [deployment report](Docs/implantacao/RELATORIO_IMPLANTACAO.md) |
 
 For a reproducible analysis, record the source commit or released software version, data version, territorial selection, period, indicator, analytical settings and applicable assumptions or limitations. Use the deterministic engine for numerical comparisons; the wording produced by an external language model may vary.
 
@@ -170,7 +165,7 @@ python backend/brazil_data.py diagnostico
 
 Gemini is optional. To enable it locally, copy [backend/.env.example](backend/.env.example) to `backend/.env` and configure `GEMINI_API_KEY`. Do not commit credentials.
 
-Deployment is documented in the [deployment report](Docs/implantacao/RELATORIO_IMPLANTACAO.md), the [Dockerfile](Dockerfile) and the [historical technical README](README-development.md#hospedagem-cloud-run-e-github-pages). Automated checks are described in the [development documentation](README-development.md#testes). Contributors should follow [AGENTS.md](AGENTS.md), including the CI verification policy. The public web application is a separately deployed instance and need not match a future archived release.
+The analytical service is containerised using the [Dockerfile](Dockerfile) and deployed on Google Cloud Run, with the interface hosted on GitHub Pages. Contributors should follow the repository's verification and continuous integration policies. The public web application is a separately deployed instance and need not match a future archived release.
 
 ## 8. Scope and limitations
 
@@ -183,32 +178,13 @@ Deployment is documented in the [deployment report](Docs/implantacao/RELATORIO_I
 - **Independent validation:** the documented technical tests and historical calibration should not be interpreted as independent replication, clinical validation or universal external validity.
 - **External dependencies:** the availability and behaviour of the optional language model and hosted service may change.
 
-## 9. Documentation
-
-The technical and methodological documentation is predominantly in Brazilian Portuguese. It includes both current implementation descriptions and historical development records; dates, version precedence and the behaviour register should be consulted when interpreting them.
-
-| Topic | Document |
-| --- | --- |
-| Methodological and semantic contracts | [IMPLEMENTATION_SPEC.md](IMPLEMENTATION_SPEC.md) |
-| Territorial scope and model | [ABRANGENCIA_TERRITORIAL.md](Docs/ABRANGENCIA_TERRITORIAL.md), [MODELO_TERRITORIAL.md](Docs/MODELO_TERRITORIAL.md) |
-| Data provenance and validation | [DADOS_BRASIL_VALIDACAO.md](Docs/DADOS_BRASIL_VALIDACAO.md) |
-| Temporal and comparative criteria | [EVOLUCAO_TEMPORAL_E_TENDENCIA.md](Docs/EVOLUCAO_TEMPORAL_E_TENDENCIA.md), [BLOCO2_ETAPA2_CRITERIOS_INTEGRACAO.md](Docs/BLOCO2_ETAPA2_CRITERIOS_INTEGRACAO.md) |
-| Spatial reference and proximity | [BLOCO2_ETAPA1_REFERENCIAS_PROXIMIDADE.md](Docs/BLOCO2_ETAPA1_REFERENCIAS_PROXIMIDADE.md) |
-| Governed dialogue and conversational library | [DIALOGO_GOVERNADO.md](Docs/DIALOGO_GOVERNADO.md), [BIBLIOTECA_CONVERSACIONAL.md](Docs/BIBLIOTECA_CONVERSACIONAL.md) |
-| Analytical interface and visualisation | [PAINEL_INTEGRADO_INTERFACE.md](Docs/PAINEL_INTEGRADO_INTERFACE.md), [MAPA_DA_PAGINA_UNICA.md](Docs/MAPA_DA_PAGINA_UNICA.md) |
-| Detector and simulator | [DETECTOR_DE_SINAIS.md](Docs/DETECTOR_DE_SINAIS.md), [SIMULADOR_DE_CENARIOS.md](Docs/SIMULADOR_DE_CENARIOS.md), [methodological sheets](Docs/fichas/) |
-| Implementation decisions | [REGISTRO_DE_COMPORTAMENTO.md](Docs/REGISTRO_DE_COMPORTAMENTO.md) |
-| Full historical README | [README-development.md](README-development.md) |
-
-The previous README is preserved in full in `README-development.md`. It documents incremental implementation, detailed operational settings, data corrections, historical decisions and deployment evidence. It should be read as a dated technical record, not as a standalone scientific description.
-
-## 10. Citation
+## 9. Citation
 
 A formal software release and Zenodo DOI are planned. No DOI, release identifier, author list or ORCID is asserted here before confirmation of the publication metadata.
 
 Until a release is deposited, identify the software by its title, repository URL, exact Git commit and access date. Once published, cite the version-specific DOI when reproducing analyses and include the concept DOI where appropriate to refer to the evolving project. A formal citation file can be added when the author and release metadata are confirmed.
 
-## 11. License and contributions
+## 10. License and contributions
 
 The software is licensed under the [GNU Affero General Public License, version 3 (AGPL-3.0)](LICENSE). This copyleft license permits use, modification and redistribution, including commercial use, subject to its terms. When a modified version supports remote interaction over a computer network, Section 13 requires that users interacting with it be offered access to its Corresponding Source. Redistribution is subject to the applicable source-code and licensing requirements. The software is provided without warranty, as specified in the license.
 
@@ -224,51 +200,4 @@ O Agente Diagnóstico Territorial da Força de Trabalho na Saúde é um software
 
 O código-fonte é disponibilizado sob a [licença GNU AGPL v3](LICENSE), observadas suas condições e os direitos específicos de dados e componentes de terceiros.
 
-A apresentação científica em inglês foi priorizada para divulgação internacional. A documentação técnica e o [README histórico em português](README-development.md) permanecem disponíveis.
-
-## Referências internas ao README histórico
-
-Os atalhos abaixo preservam pontos de entrada usados na documentação técnica anterior. Os respectivos conteúdos permanecem no [README histórico](README-development.md).
-
-<a name="executar-localmente"></a>
-- [Executar localmente](README-development.md#executar-localmente)
-<a name="duas-formas-de-carregar-dados"></a>
-- [Duas formas de carregar dados](README-development.md#duas-formas-de-carregar-dados)
-<a name="teste-de-navegação-conversacional"></a>
-- [Teste de navegação conversacional](README-development.md#teste-de-navegação-conversacional)
-<a name="origem-da-base-brasil-administração"></a>
-- [Origem da base Brasil (administração)](README-development.md#origem-da-base-brasil-administração)
-<a name="política-dos-dados-do-brasil"></a>
-- [Política dos dados do Brasil](README-development.md#política-dos-dados-do-brasil)
-<a name="origem-integridade-e-coordenadas--dez-pontos-bloco-2-etapa-2"></a>
-- [Origem, integridade e coordenadas — dez pontos (Bloco 2, Etapa 2)](README-development.md#origem-integridade-e-coordenadas--dez-pontos-bloco-2-etapa-2)
-<a name="conversação-com-gemini--iteração-2-contextual-opcional"></a>
-- [Conversação com Gemini — iteração 2 contextual (opcional)](README-development.md#conversação-com-gemini--iteração-2-contextual-opcional)
-<a name="chave-gemini-permanente-no-windows-configuração-única"></a>
-- [Chave Gemini permanente no Windows (configuração única)](README-development.md#chave-gemini-permanente-no-windows-configuração-única)
-<a name="fronteira-da-spec"></a>
-- [Fronteira da SPEC](README-development.md#fronteira-da-spec)
-<a name="hospedagem-cloud-run-e-github-pages"></a>
-- [Hospedagem: Cloud Run e GitHub Pages](README-development.md#hospedagem-cloud-run-e-github-pages)
-<a name="testes"></a>
-- [Testes](README-development.md#testes)
-<a name="ponte-semântica-e-habilitação-de-análises"></a>
-- [Ponte semântica e habilitação de análises](README-development.md#ponte-semântica-e-habilitação-de-análises)
-<a name="validação-local-e-resolução-de-registros-múltiplos"></a>
-- [Validação local e resolução de registros múltiplos](README-development.md#validação-local-e-resolução-de-registros-múltiplos)
-<a name="referência-geográfica-mais-próxima-bloco-2-etapa-1"></a>
-- [Referência geográfica mais próxima (Bloco 2, Etapa 1)](README-development.md#referência-geográfica-mais-próxima-bloco-2-etapa-1)
-<a name="critérios-combinados-réguas-e-rankings-bloco-2-etapa-2"></a>
-- [Critérios combinados, réguas e rankings (Bloco 2, Etapa 2)](README-development.md#critérios-combinados-réguas-e-rankings-bloco-2-etapa-2)
-<a name="evolução-temporal-e-tendência-cap-tmp-01-e-cap-ten-01"></a>
-- [Evolução temporal e tendência (CAP-TMP-01 e CAP-TEN-01)](README-development.md#evolução-temporal-e-tendência-cap-tmp-01-e-cap-ten-01)
-<a name="comparação-territorial-com-competência-dos-valores-cap-cmp-01-com-cap-tmp-01-e-cap-ten-01"></a>
-- [Comparação territorial com competência dos valores (CAP-CMP-01 com CAP-TMP-01 e CAP-TEN-01)](README-development.md#comparação-territorial-com-competência-dos-valores-cap-cmp-01-com-cap-tmp-01-e-cap-ten-01)
-<a name="mapas-e-exploração-visual-integrada-bloco-3"></a>
-- [Mapas e exploração visual integrada (Bloco 3)](README-development.md#mapas-e-exploração-visual-integrada-bloco-3)
-<a name="detector-de-sinais-territoriais-comandos-v22-e-v23"></a>
-- [Detector de Sinais Territoriais (comandos V22 e V23)](README-development.md#detector-de-sinais-territoriais-comandos-v22-e-v23)
-<a name="simulador-de-cenários-territoriais-comandos-v22-e-v23"></a>
-- [Simulador de Cenários Territoriais (comandos V22 e V23)](README-development.md#simulador-de-cenários-territoriais-comandos-v22-e-v23)
-<a name="escopo-e-limitações-do-protótipo"></a>
-- [Escopo e limitações do protótipo](README-development.md#escopo-e-limitações-do-protótipo)
+A apresentação científica em inglês foi priorizada para divulgação internacional.
