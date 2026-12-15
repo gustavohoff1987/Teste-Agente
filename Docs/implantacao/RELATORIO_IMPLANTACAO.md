@@ -1808,3 +1808,56 @@ Os scripts da conferência e da medição ficam fora do repositório, numa pasta
 Ponto de retomada: a publicação do `66e324fb` está concluída. Ficam para acompanhar: os erros "waiting too long for an available
 instance" frente à linha de base (19 de 08/11 a 19/11) e a conferência V da interface pela pessoa responsável, que será
 registrada quando for informada.
+
+## V. Publicação da interface do `526fcff3`: versão 1.0.0 (15/12/2026)
+
+Só a interface. A pessoa responsável enviou do computador dela o commit `3754596` ao `main` do destino e a etiqueta
+`publicacao-pages-20261215-1`, e aprovou a execução 49659285729 no ambiente `github-pages` de lá; a publicação terminou com
+sucesso (15/12/2026). O serviço não fez parte dela, e a release da versão 1.0.0 não foi criada, por pedido da pessoa responsável.
+
+- **O commit:** o `526fcff3` (`526fcff3dcc9b06902f9c8c3932594ec70b73e27`, no ramo `implantacao/cloud-run-pages`) traz a versão
+  1.0.0. O CI dele passou nos 7 jobs e no `resumo` (execução 538, `49644229532`). Desde o `66e324fb` (seção U):
+  - na interface, só o rodapé, com "Versão 1.0.0" no lugar de "Protótipo experimental v0.1" e o link "Código-fonte (AGPL 3.0)"
+    para o repositório, numa nova aba (`App.tsx`, `paginaUnica.ts` e `styles.css`), e a versão 1.0.0 no `frontend/package.json`
+    e no `package-lock.json`;
+  - no backend, só a versão que o serviço informa (`VERSAO` em `backend/main.py`, em `/api/health` e na descrição da API);
+  - o restante são testes e documentação, entre eles o README da versão 1.0.0, o `README-development.md`, o `CITATION.cff` e o
+    `LICENSE`;
+  - não mudaram o Dockerfile, o `.dockerignore`, as dependências da imagem, os dados, a SPEC, o `.github`, o modelo do destino
+    nem o `scripts/implantacao`.
+
+  O `c6dab56`, que veio depois no ramo, é só documentação e não entra na página.
+- **Interface:**
+  - o commit `3754596` do destino (22:01 UTC) só passou o `origem.txt` de `66e324fb` para `526fcff3`. O `publicar.yml`, o
+    `conferir_origem.py` e o `verificar_chave_google.py` de lá são iguais aos desse commit; o `conferir_protecao.py` ficou como
+    no `dbc7fe3`;
+  - pelo Git, em leitura pública, a etiqueta `publicacao-pages-20261215-1` aponta o `3754596`. A execução 49659285729,
+    aprovada pela pessoa responsável no ambiente `github-pages` do destino, terminou com sucesso, como ela informou. Desta vez, os
+    jobs e a aprovação não foram conferidos pela API: a sessão que fez este registro não tinha acesso à API do destino;
+  - pela web (das 22:18 às 22:26 UTC): a página responde 200 com o título oficial, publicada às 22:10:35 UTC (`last-modified`).
+    O script `index-D4VmTKo-.js` traz o endereço do serviço, os textos do rodapé novo ("Versão", "1.0.0", "Código-fonte (AGPL
+    3.0)", "(abre numa nova aba)", o endereço do repositório e `noopener noreferrer`), os textos de antes e a marca da PA-02, e
+    não traz mais "Protótipo experimental"; a folha de estilo `index-BQRHi32i.css` traz a regra nova dos links do rodapé
+    (`.pagina-rodape a`). As duas fichas respondem 200, como `application/pdf`, com os mesmos bytes do commit (SHA-256
+    `767b5b9bb066…` e `4c2127a44cee…`), e a malha das divisas segue a mesma (1.428.796 bytes, SHA-256 `b509836495fa…`);
+  - no Chromium, só abrindo a página (janela de 1366 × 900): o rodapé diz "Agente Diagnóstico Territorial da Força de Trabalho
+    na Saúde · Versão 1.0.0 · Código-fonte (AGPL 3.0)". O link leva a `https://github.com/gustavohoff1987/Teste-Agente`, com
+    `target="_blank"` e `rel="noopener noreferrer"`, sublinhado e no turquesa de texto, e "(abre numa nova aba)" fica só para
+    leitores de tela. Ao abrir, a página pediu ao serviço só `/api/health` e `/api/llm/status`, os dois com 200, sem erro no
+    console, e a declaração de privacidade apareceu por cima, como sempre.
+- **O serviço:** o `/api/health` da produção, lido às 22:26 UTC, responde `{"status": "ok", "llm": false, "version": "0.1.0"}`,
+  a versão do serviço antes do `526fcff3`. A versão 1.0.0 no serviço só chega com uma imagem nova, que não foi pedida; até lá, o
+  rodapé diz 1.0.0, e o serviço, 0.1.0.
+- **Preservados:**
+  - não houve merge no `main` do Teste-Agente nem mudança na SPEC;
+  - o endereço antigo não foi conferido desta vez, por decisão da pessoa responsável: está desativado desde 07/11/2026 (D-3,
+    seção Q), e nada mudou nele.
+- **Reversão** (só a interface): o `origem.txt` do destino de volta a `66e324fbdfa82ae01a1871e5d9b5cb193ee31731` e uma etiqueta
+  nova. O serviço fica como está, porque não fez parte desta publicação.
+
+Os scripts da conferência pela web ficam fora do repositório.
+
+Ponto de retomada: a publicação da interface do `526fcff3` está concluída. Ficam: a versão 1.0.0 no serviço, que depende de uma
+imagem nova, se for pedida; a release da versão 1.0.0, ainda não criada; os erros "waiting too long for an available instance"
+frente à linha de base da seção U; e a conferência V da interface pela pessoa responsável, que será registrada quando for
+informada.
