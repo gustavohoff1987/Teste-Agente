@@ -6,12 +6,13 @@ contratos da API e dados versionados. **Remoções de funções também entram.*
 pessoas, Claude, Codex ou envio de arquivos pela web do GitHub.
 
 Vigência: commits posteriores a `dbaa0bd` (15/10/2026). O comportamento anterior está descrito no
-`README.md` e nos documentos temáticos de `Docs/`.
+`README-development.md` e nos documentos temáticos de `Docs/`. Até 15/12/2026, esse README técnico era o `README.md`:
+nas entradas anteriores a essa data, "README" é o que hoje está em `README-development.md`.
 
 ## Como cumprir a regra
 
 1. **Mudou comportamento:** no **mesmo commit**, acrescente uma entrada abaixo (a mais recente
-   primeiro) e atualize o documento temático correspondente (`README.md` ou `Docs/...`).
+   primeiro) e atualize o documento temático correspondente (`README-development.md` ou `Docs/...`).
 2. **Alterou arquivos do produto sem mudar comportamento** (refatoração, ganho de desempenho sem
    efeito visível, atributo usado só por testes): escreva na mensagem do commit a linha
    `Comportamento: sem alteração — <motivo>`. Pela web do GitHub, use o campo de descrição do commit.

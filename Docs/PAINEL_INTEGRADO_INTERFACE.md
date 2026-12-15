@@ -14,7 +14,8 @@ por": o estado como unidade fica na árvore da Seleção). O desenho é o gráfi
 (Gráfico | Mapa | Lado a lado). No gráfico, o eixo Y é o indicador; o eixo X só aparece com a análise espacial. Este documento descreve a área de análise. O motor e as rotas
 (`/api/painel`, `/api/painel/referencias`, `/api/painel/mapa`, desde 27/10/2026, `/api/painel/territorios` e, desde 06/11/2026,
 `/api/painel/lugar`) estão em [Painel integrado de bolhas](PAINEL_INTEGRADO.md); a
-estrutura da página (cabeçalho, fonte de dados, Histórico e conversa) fica no README e nos documentos da interface e da conversa.
+estrutura da página (cabeçalho, fonte de dados, Histórico e conversa) fica no [`README-development.md`](../README-development.md) (na
+abertura, em "Interface" e "Histórico") e nos documentos da interface e da conversa.
 
 Código: `frontend/src/AreaDeAnalise.tsx` (a área e o estado), `PainelChart.tsx` (bolhas, dica e legendas), `MapaAnalise.tsx`
 (o mapa) e `transicaoVistas.ts` (a troca animada entre o gráfico e o mapa), montados pelo contrato de `mapaContrato.ts`,

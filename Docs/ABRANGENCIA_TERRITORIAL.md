@@ -502,8 +502,9 @@ supera o total do Brasil em todas as competências).
   tratar a ausência por exclusão (CAP-IND-02 L1742; DA-10 L2838; INV-04 L292; AT-08 L2252), e a densidade
   parcial que ela autoriza exige numerador e denominador no mesmo suporte (CAP-AGR-01 L1751). Por decisão
   do responsável pelo produto, o Brasil de 2015 fica avaliável com limitações (`POPULACAO_NACIONAL_PARCIAL`),
-  com a nota e a lista dos ausentes. A divergência está registrada no README e no
-  [registro](REGISTRO_DE_COMPORTAMENTO.md); a SPEC não foi alterada.
+  com a nota e a lista dos ausentes. A divergência está registrada no `README-development.md` (seção
+  [Escopo e limitações do protótipo](../README-development.md#escopo-e-limitações-do-protótipo), nas divergências da SPEC
+  decididas pelo responsável) e no [registro](REGISTRO_DE_COMPORTAMENTO.md); a SPEC não foi alterada.
 
 ## 9. Testes
 
