@@ -733,7 +733,8 @@ tempo (`backend/tests/bench_*.py`) ficam fora do CI.
 Os roteiros de navegador que saíram estão registrados em
 [`backend/tests/legado/`](backend/tests/legado/README.md): os anteriores à interface conversacional
 (15/10/2026) e os 16 do fluxo clássico (22/10/2026). Lá estão o motivo, o mapa do que cobriam, onde a
-cobertura está hoje e as lacunas que ainda precisam de roteiros novos. A preparação em três etapas saiu
+cobertura está hoje e as lacunas que ainda precisam de roteiros novos. Desde 16/12/2026, a pasta guarda só esse
+registro: os arquivos dos roteiros foram apagados e continuam no histórico do Git. A preparação em três etapas saiu
 da interface com as telas clássicas; [preparação guiada](Docs/PREPARACAO_GUIADA.md) fica como histórico.
 
 ## Ponte semântica e habilitação de análises
@@ -762,7 +763,7 @@ py -m pytest -q
 
 Os testes reais leem os arquivos somente em leitura e verificam seus hashes antes e depois. Sem a variável, eles são omitidos. Como a base Brasil está versionada na raiz do repositório, `ADT_REAL_DATA_DIR` pode apontar para a própria raiz. É assim que o job `dados-reais` do CI executa os 58 testes reais em todo push, sem nenhum teste pulado (ver [Testes](#testes)).
 
-O antigo gate de Densidade pelo navegador (`ui_smoke.py`, upload do CSV municipal com conferência linha a linha) usa a interface anterior à conversacional e foi movido para [`backend/tests/legado/`](backend/tests/legado/README.md). Hoje, a conferência de todas as linhas contra aritmética independente roda no job `dados-reais`, e a página única com a base versionada roda pelo navegador na suíte `base-versionada` (job `ui-block1`). Capturas das jornadas ficam em `.local/ui-validation/`, ignorada pelo Git.
+O antigo gate de Densidade pelo navegador (`ui_smoke.py`, upload do CSV municipal com conferência linha a linha) usava a interface anterior à conversacional, foi movido para [`backend/tests/legado/`](backend/tests/legado/README.md) em 15/10/2026 e apagado em 16/12/2026 (o registro do que cobria continua no README de lá). Hoje, a conferência de todas as linhas contra aritmética independente roda no job `dados-reais`, e a página única com a base versionada roda pelo navegador na suíte `base-versionada` (job `ui-block1`). Capturas das jornadas ficam em `.local/ui-validation/`, ignorada pelo Git.
 
 ## Referência geográfica mais próxima (Bloco 2, Etapa 1)
 

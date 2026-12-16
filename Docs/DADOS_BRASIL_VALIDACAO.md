@@ -360,7 +360,8 @@ python backend/tests/ui_smoke.py
 
 > **Atualização (15/10/2026):** esses quatro roteiros usam a interface anterior ao redesenho
 > conversacional e foram movidos para `backend/tests/legado/`. O README de lá traz o mapa do que
-> cobriam e das lacunas. As verificações vigentes, inclusive com a base Brasil versionada, rodam
+> cobriam e das lacunas. Em 16/12/2026, os arquivos foram apagados; continuam no histórico do Git.
+> As verificações vigentes, inclusive com a base Brasil versionada, rodam
 > no CI e pelo executor `backend/tests/run_ui_checks.py` (ver a seção
 > [Testes](../README-development.md#testes) do `README-development.md`).
 

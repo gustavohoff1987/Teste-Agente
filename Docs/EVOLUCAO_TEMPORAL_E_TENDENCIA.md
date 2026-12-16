@@ -4,7 +4,8 @@
 > seção 4; os selos, os cartões, a contagem por classe, o filtro por família, os pequenos múltiplos e os halteres
 > da seção 5; a tela da comparação com janela, na seção 8) saiu do produto com as telas clássicas e fica como
 > histórico, assim como `trend.ts`, `TrendVisuals.tsx`, `ResultWorkspace.tsx`, `PeriodSelection.tsx`, os testes
-> `trend.test.mjs` e `visualModels.test.mjs` e os roteiros de navegador citados na seção 7. Continuam o método e os
+> `trend.test.mjs` e `visualModels.test.mjs` e os roteiros de navegador citados na seção 7. O `periods.ts` e o teste
+> `periods.test.mjs`, que nenhuma tela usava mais, saíram em 16/12/2026. Continuam o método e os
 > metadados na API (`metadata.tendencia` e `metadata.mudanca`), com os testes do backend (`test_trend.py`). Na
 > página única, a análise Tendência mostra as visões Tendência (as classes) e Trajetória (a mudança) com os últimos 4
 > períodos do ritmo, anual ou semestral (desde 24/10/2026, sem janela longa; desde a segunda rodada de 24/10/2026, abre no

@@ -7,7 +7,10 @@ testes do `AGENTS.md`). São dois conjuntos:
    arquivos foram apagados e continuam no histórico do Git, por exemplo em
    `git show 748b3f9:backend/tests/ui_block1_smoke.py`.
 2. **Os 7 roteiros anteriores ao redesenho conversacional de 12/10/2026**, movidos para esta pasta em 15/10/2026 (seção
-   final). Eles não rodam.
+   final). Não rodavam e foram apagados em 16/12/2026; continuam no histórico do Git, por exemplo em
+   `git show 5385a06:backend/tests/legado/ui_smoke.py`.
+
+Desde 16/12/2026, esta pasta guarda só este README.
 
 Novos roteiros de navegador ficam em `backend/tests/` e são registrados em `backend/tests/run_ui_checks.py`. A verificação
 de governança do CI recusa roteiros ativos que não rodam.
@@ -65,6 +68,14 @@ Os roteiros novos:
   `trend.test.mjs`, `visualModels.test.mjs` e `analysisCatalog.test.mjs` (o catálogo das 12 análises). De `workspace.test.mjs`, os testes de `normalizeCommand`, `viewCommand` e
   `previousResultCommand` foram para `conversaGrafico.test.mjs`; os de `navigationCommand` (navegação entre preparação e
   resultados) e de `governedRoles` (perfil oficial na preparação) saíram com as funções.
+- `frontend/src/periods.ts` e o teste dele, `frontend/tests/periods.test.mjs`, apagados em 16/12/2026 (limpeza para a versão
+  1.0.0, por pedido do responsável pelo produto): o módulo da caixa Período das telas clássicas (resumo e intervalo das
+  competências, série anual de junho, períodos da rotatividade e janela da comparação). A caixa Período saiu com as telas
+  clássicas (22/10/2026); em 16/12/2026, nenhum arquivo de `frontend/src/` importava o módulo, e o teste só exercitava esse
+  módulo, de modo que nada do que está no produto perdeu cobertura. A ordem
+  cronológica das competências é do motor (`ordem_cronologica`, em `backend/semantic_bridge.py`, com
+  `backend/tests/test_split_period.py`). Os dois arquivos continuam no histórico do Git
+  (`git show 5385a06:frontend/src/periods.ts`).
 
 ## Roteiros anteriores ao redesenho conversacional (15/10/2026)
 
@@ -82,8 +93,11 @@ Estes 7 roteiros testavam a interface **anterior ao redesenho conversacional de 
    - `ui_brazil_smoke.py` e `ui_smoke.py`: exigiam `ADT_REAL_DATA_DIR` e também usam o fluxo antigo.
 3. **Mantê-los em `backend/tests/` dava uma falsa impressão de cobertura.**
 
-Ficam aqui apenas como referência histórica. **Não rodam**: importam de `backend/tests/ui_support.py` funções (`select`,
-`stage` e `card`) que não existem mais desde a página única (22/10/2026), e a interface que testavam saiu do produto.
+Ficaram aqui, apenas como referência histórica, até 16/12/2026, quando foram apagados na limpeza do repositório para a
+versão 1.0.0 (pedido do responsável pelo produto). **Não rodavam**: importavam de `backend/tests/ui_support.py` funções
+(`select`, `stage` e `card`) que não existem mais desde a página única (22/10/2026), e a interface que testavam saiu do
+produto. Os arquivos continuam no histórico do Git (`git show 5385a06:backend/tests/legado/<arquivo>`); a tabela abaixo
+fica como registro do que cobriam.
 
 ### O que cobriam e onde essa cobertura estava em 15/10/2026
 

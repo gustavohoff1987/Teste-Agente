@@ -133,7 +133,8 @@ No Windows, rode o pytest com `PYTHONUTF8=1` e uma pasta temporária gravável (
   - `ui_*.py`: roteiros de navegador, rodados pelo `run_ui_checks.py`.
   - `serve_*.py` e `prepare_*.py`: servidores e catálogos de teste.
   - `bench_*.py`: medições de tempo, fora do CI.
-  - `legado/`: roteiros obsoletos, que não rodam.
+  - `legado/`: só o `README.md`, com o registro dos roteiros de navegador e dos testes que saíram e de onde a cobertura
+    passou a existir (os últimos roteiros guardados lá foram apagados em 16/12/2026 e continuam no histórico do Git).
 - `README.md` (apresentação científica, em inglês), `README-development.md` (README técnico e histórico), `Docs/` e
   [`Docs/REGISTRO_DE_COMPORTAMENTO.md`](Docs/REGISTRO_DE_COMPORTAMENTO.md): documentação.
 - `.github/workflows/ci.yml` e `.github/scripts/verificar_governanca.py`: CI e governança.
@@ -151,6 +152,12 @@ No Windows, rode o pytest com `PYTHONUTF8=1` e uma pasta temporária gravável (
     explícito do responsável (seção 4).
   - `validar_gemini_real.py`: amostra pequena e delimitada de conversas com o Gemini real (com `GEMINI_API_KEY`), com
     teto de chamadas próprio; fora do CI.
+  - `diagnosticar_latencia_gemini.py`: medição manual de latência com até seis chamadas reais ao Gemini (com `GEMINI_API_KEY`), sobre
+    uma frase sintética fixa, sem base nem sessão do usuário; só por pedido explícito do responsável
+    (`Docs/DIAGNOSTICO_LATENCIA_GEMINI_20261021.md`); fora do CI.
+  - `biblioteca_conversacional.py`: manutenção da Biblioteca de Inteligência Conversacional (`validar`, `estatisticas`,
+    `consultar` e `avaliar`, sem chamar modelo; só o `comparar` chama um modelo); ver `Docs/BIBLIOTECA_CONVERSACIONAL.md`; fora
+    do CI.
   - `calibrar_detector.py`: estudo de calibração do Detector de Sinais Territoriais com a base versionada (somente leitura),
     com a régua comum da Proposta V3; imprime as tabelas de `Docs/DETECTOR_DE_SINAIS.md`; fora do CI.
   - `calibrar_simulador.py`: estudo de retroprojeção do Simulador de Cenários Territoriais com a base versionada (somente leitura),

@@ -181,7 +181,8 @@ validação empírica com os dados brasileiros reais, ainda não executada.
   o resultado vigente, a retomada e o reaproveitamento. Ver
   [`REGISTRO_DE_COMPORTAMENTO.md`](REGISTRO_DE_COMPORTAMENTO.md).
 - **Roteiros anteriores ao redesenho:** `ui_brazil_smoke.py`, `ui_smoke.py` e os demais foram
-  movidos para `backend/tests/legado/`. O README de lá traz o mapa do que cobriam e das lacunas.
+  movidos para `backend/tests/legado/`. O README de lá traz o mapa do que cobriam e das lacunas. Em 16/12/2026, os
+  arquivos foram apagados; continuam no histórico do Git.
 
 ### Atualização de interface — 15/10/2026: análises anteriores
 

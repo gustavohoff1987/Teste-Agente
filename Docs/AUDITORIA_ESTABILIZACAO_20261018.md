@@ -113,9 +113,10 @@ inferior, última resposta visível, avatar preservado e uma etapa operacional p
 
 ## Integridade e fronteiras
 
-[INTEGRIDADE_ESTABILIZACAO_20261018.json](INTEGRIDADE_ESTABILIZACAO_20261018.json) registra a
-comparação dos hashes. Dados nacionais, municipais, manifesto, SPEC, avatar e workflow permanecem
-idênticos. O diagnóstico da base verifica também os tamanhos e hashes previstos no manifesto.
+`INTEGRIDADE_ESTABILIZACAO_20261018.json` registrava a comparação dos hashes (o arquivo foi apagado em 16/12/2026, na
+limpeza para a versão 1.0.0, e continua no histórico do Git:
+`git show 5385a06:Docs/INTEGRIDADE_ESTABILIZACAO_20261018.json`). Dados nacionais, municipais, manifesto, SPEC, avatar e
+workflow permanecem idênticos. O diagnóstico da base verifica também os tamanhos e hashes previstos no manifesto.
 O único arquivo de produção do backend alterado nesta revisão é `llm_bridge.py`, na preservação
 dos dois interrogativos; os motores determinísticos não foram modificados.
 

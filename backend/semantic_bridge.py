@@ -39,7 +39,8 @@ def _partes_da_data(valor: str):
 
 def ordem_cronologica(valores) -> list[str]:
     """As competências na ordem da data real (comando V22, item 4: jan/2014, jun/2014, jan/2015 …), sem repetir; a mesma regra
-    de `chronological` (frontend/src/periods.ts), que compara os números pelo valor. Antes, as listas saíam na ordem do arquivo."""
+    que as telas clássicas usavam (`chronological`, em frontend/src/periods.ts, que saiu em 16/12/2026): os números são comparados
+    pelo valor. Antes, as listas saíam na ordem do arquivo."""
     vistos = list(dict.fromkeys(str(valor) for valor in valores))
     return sorted(vistos, key=_partes_da_data)
 # Baseados nos grupos de cabeçalhos da CFG-VOC §4.4.9; os complementos

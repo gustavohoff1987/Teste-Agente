@@ -59,7 +59,8 @@ As antigas caixas "Confirmo…/Declaro…/Autorizo…" não existem mais: as pre
 
 > **Atualização (15/10/2026):** `ui_preparation_smoke.py` usa a interface anterior ao redesenho
 > conversacional e foi movido para `backend/tests/legado/`. A descrição abaixo registra o que ele
-> verificava. A lacuna remanescente está listada no README daquela pasta.
+> verificava. A lacuna remanescente está listada no README daquela pasta. Em 16/12/2026, o arquivo foi apagado;
+> continua no histórico do Git.
 
 `python backend/tests/ui_preparation_smoke.py` usa o catálogo local, respostas de
 status da conversa simuladas e bloqueia chamadas de interpretação. Confere seleção,

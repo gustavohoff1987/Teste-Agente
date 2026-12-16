@@ -1,11 +1,12 @@
 name: CI Portal Experimental
 on:
   push:
-    # feat/desafio-adversarial-conversacional: ramo principal de desenvolvimento desde 26/10/2026, sem pull request
-    # (decisão do responsável); o CI precisa rodar no push dele. implantacao/cloud-run-pages: o ramo de preparação da
-    # implantação (Cloud Run + GitHub Pages, 01/11/2026), também sem merge nem pull request.
-    branches: [main, feat/portal-uma-pagina-v1, feat/novos-blocos-incrementais, feat/desafio-adversarial-conversacional,
-               implantacao/cloud-run-pages]
+    # implantacao/cloud-run-pages: o ramo de preparação da implantação (Cloud Run + GitHub Pages, 01/11/2026), sem merge nem
+    # pull request (decisão do responsável), e o ramo padrão do repositório; o CI precisa rodar no push dele.
+    # feat/desafio-adversarial-conversacional: ramo principal de desenvolvimento de 26/10/2026 até a preparação da
+    # implantação, já incorporado ao ramo padrão; continua na lista (backend/tests/test_implantacao.py confere os dois).
+    # feat/portal-uma-pagina-v1 saiu da lista em 16/12/2026: o ramo não existe mais no GitHub.
+    branches: [main, feat/novos-blocos-incrementais, feat/desafio-adversarial-conversacional, implantacao/cloud-run-pages]
   pull_request:
 
 # Um push novo no mesmo ramo cancela a execução anterior. Assim, commits intermediários não
