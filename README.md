@@ -4,9 +4,9 @@
 
 *Agente Diagnóstico Territorial da Força de Trabalho na Saúde*
 
-[Web application (Portuguese)](https://diagnostico-territorial.github.io/) · [License: GNU AGPL v3](LICENSE)
+[Web application (Portuguese)](https://diagnostico-territorial.github.io/) · [Technical documentation (Portuguese)](README-development.md) · [License: GNU AGPL v3](LICENSE)
 
-**Research software — version 1.0.0.** This README describes version 1.0.0 of the Territorial Diagnostic Agent, dated 15 December 2026 (see [CITATION.cff](CITATION.cff)). It does not claim complete scientific validation. The live application may evolve independently of this version.
+**Research software — version 1.0.0.** This README describes version 1.0.0 of the Territorial Diagnostic Agent, dated 16 December 2026 (see [CITATION.cff](CITATION.cff)). It does not claim complete scientific validation. The live application may evolve independently of this version.
 
 ## 1. Overview
 
@@ -126,6 +126,8 @@ The repository includes automated tests, documented analytical checks and reprod
 | Brazil dataset validation and integrity | [data manifest](dados/brasil/manifesto.json) |
 | Signal calibration and simulator backtesting | [calibrar_detector.py](scripts/calibrar_detector.py), [calibrar_simulador.py](scripts/calibrar_simulador.py) |
 
+The technical documentation is written in Portuguese: the development README ([README-development.md](README-development.md)), the thematic documents in [Docs/](Docs/) and the record of behaviour changes ([Docs/REGISTRO_DE_COMPORTAMENTO.md](Docs/REGISTRO_DE_COMPORTAMENTO.md)).
+
 For a reproducible analysis, record the source commit or released software version, data version, territorial selection, period, indicator, analytical settings and applicable assumptions or limitations. Use the deterministic engine for numerical comparisons; the wording produced by an external language model may vary.
 
 For an archived research release, the version-specific DOI should identify the exact snapshot underlying reported results. A concept DOI can additionally identify the evolving software project across releases.
@@ -175,4 +177,4 @@ O Agente Diagnóstico Territorial da Força de Trabalho na Saúde é um software
 
 O código-fonte é disponibilizado sob a [licença GNU AGPL v3](LICENSE), observadas suas condições e os direitos específicos de dados e componentes de terceiros.
 
-A apresentação científica em inglês foi priorizada para divulgação internacional.
+A apresentação científica em inglês foi priorizada para divulgação internacional. A documentação técnica, em português, está no [README-development.md](README-development.md) e em [Docs/](Docs/).

@@ -27,7 +27,7 @@ authors:
     given-names: "Gustavo"
     orcid: "https://orcid.org/0000-0001-7562-3147"
 version: 1.0.0
-date-released: 2026-12-15
+date-released: 2026-12-16
 license: AGPL-3.0-only
 repository-code: "https://github.com/gustavohoff1987/Teste-Agente"
 url: "https://diagnostico-territorial.github.io/"
