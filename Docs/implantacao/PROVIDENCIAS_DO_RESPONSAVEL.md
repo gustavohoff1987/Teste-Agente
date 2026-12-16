@@ -65,7 +65,7 @@ nenhum 429 (relatório, seção M). Depois, o segredo saiu do ambiente `gemini-r
 
 - **P-1 (antes de F2-0): concluída em 02/11/2026.** O responsável instalou o Google Cloud CLI no Windows e concluiu o
   `gcloud init`. O agente conferiu só em leitura (`gcloud --version`, `gcloud auth list`, `gcloud config list` e
-  `gcloud config configurations list`): versão 591.0.0, conta `mister.hoff87@gmail.com` ativa, projeto
+  `gcloud config configurations list`): versão 591.0.0, conta Google do responsável ativa, projeto
   `agente-diagnostico-territorial`, configuração `default` ativa. O executável não está no PATH das sessões do Claude Code
   abertas antes da instalação: o agente usa o caminho completo
   (`%LOCALAPPDATA%\Google\Cloud SDK\google-cloud-sdk\bin\gcloud.cmd`). A região `us-central1` vai explícita em cada comando

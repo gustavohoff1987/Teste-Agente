@@ -373,7 +373,7 @@ Em ordem, com o porquê. O passo a passo está em [PROVIDENCIAS_DO_RESPONSAVEL.m
 | 6 | Teste de gatilho | feito: comprovado (seção H) | comprova que uma etiqueta aciona um workflow que não está no ramo padrão, antes de a validação real e a Fase 2 dependerem disso |
 | V-1 a V-6 | Validação real do Gemini | feita, com sucesso (seção M) | sem ela, o parecer não podia ser "Pronto para implantação" |
 | V-7 | Apagar o segredo `GEMINI_API_KEY` do ambiente `gemini-real` | feita em 02/11/2026: o ambiente está sem segredos (conferido com o `gh`) | a validação acabou; era só a cópia no GitHub, e a chave continua válida |
-| P-1 | Instalar o gcloud e autenticá-lo | feita em 02/11/2026: versão 591.0.0, conta `mister.hoff87@gmail.com`, projeto `agente-diagnostico-territorial`, configuração `default` (conferido só em leitura) | toda a Fase 2 usa o gcloud |
+| P-1 | Instalar o gcloud e autenticá-lo | feita em 02/11/2026: versão 591.0.0, conta Google do responsável, projeto `agente-diagnostico-territorial`, configuração `default` (conferido só em leitura) | toda a Fase 2 usa o gcloud |
 | P-2 | Conferir a trava e os alertas no Console | feita em 02/11/2026: limite de R$ 11 do Cloud Run (Configurado; 50, 80 e 100%) e orçamento de alertas de R$ 11 (25, 50, 75 e 100%), sem alteração | a Fase 2 só começa com o controle de gastos confirmado |
 | P-3 a P-9 | Os ambientes `producao` e `github-pages`, o segredo no Secret Manager e a restrição da chave, o Pages, as aprovações, as autorizações F2-n e as conferências no navegador | pendentes | cada operação da Fase 2 depende delas (seção K) |
 
@@ -476,7 +476,7 @@ redistribuição permitida), o repositório público, a opção (a) para a RQ-FL
 | Acesso à API do GitHub | até a instalação do `gh`, só a API pública sem autenticação, até 60 consultas por hora; nenhum token extraído de armazenamento de credenciais. Ela entrega o repositório, as execuções, os jobs, as anotações e os ambientes, mas não o log dos jobs (403) nem os artefatos (401). Depois, o `gh` autenticado (abaixo) |
 | Varredura de segredos e proteção de push | sem autenticação, não conferíveis (o bloco `security_and_analysis` não vem na resposta pública); com o `gh`, desativadas; depois, **ativadas** pelo responsável e conferidas de novo, sem nenhum alerta aberto (abaixo) |
 | Stash com `backend/.env` | não descartado: `git stash list` mostra `stash@{0}: On main: !!GitHub_Desktop<main>`; o exame só pelos metadados está abaixo |
-| gcloud (P-1) | de manhã, não instalado; depois, instalado pelo responsável e conferido só em leitura: Google Cloud SDK 591.0.0, conta `mister.hoff87@gmail.com` ativa, projeto `agente-diagnostico-territorial`, configuração `default` ativa (usado pelo caminho completo, fora do PATH da sessão) |
+| gcloud (P-1) | de manhã, não instalado; depois, instalado pelo responsável e conferido só em leitura: Google Cloud SDK 591.0.0, conta Google do responsável ativa, projeto `agente-diagnostico-territorial`, configuração `default` ativa (usado pelo caminho completo, fora do PATH da sessão) |
 | Repositório | público (`private: false`, `visibility: public`) |
 
 **Orientações complementares do responsável (02/11/2026): GitHub CLI e stash local**
@@ -608,7 +608,7 @@ fixada no repositório.
   e nos comentários das ferramentas de validação. Os 10 s entre as mensagens da validação real foram precaução daquele teste,
   não limite da aplicação. Nenhum código da integração, tratamento de 429, governança conversacional ou configuração de
   infraestrutura mudou, e a validação real não foi repetida.
-- **P-1 concluída:** Google Cloud SDK 591.0.0, conta `mister.hoff87@gmail.com` ativa, projeto `agente-diagnostico-territorial`,
+- **P-1 concluída:** Google Cloud SDK 591.0.0, conta Google do responsável ativa, projeto `agente-diagnostico-territorial`,
   configuração `default` ativa (`gcloud --version`, `auth list`, `config list` e `config configurations list`). O executável
   está fora do PATH desta sessão e é usado pelo caminho completo. Nenhum recurso do Google Cloud foi criado, alterado ou
   consultado além disso.
@@ -642,7 +642,7 @@ fixada no repositório.
 
 **F2-0 (02/11/2026).** `scripts/implantacao/verificacao_previa.py`, com o gcloud pelo caminho completo e
 `CLOUDSDK_CORE_DISABLE_PROMPTS=1` (o gcloud não oferece habilitar APIs). Resultado:
-- **OK:** conta `mister.hoff87@gmail.com`, projeto `agente-diagnostico-territorial`, região `us-central1`, conta de
+- **OK:** conta Google do responsável, projeto `agente-diagnostico-territorial`, região `us-central1`, conta de
   faturamento vinculada (`018DD6-38822B-764E9C`).
 - **Nenhum recurso da implantação ainda:** as APIs do Cloud Run, do Artifact Registry e do Secret Manager estão desligadas
   (então não há serviço, repositório nem segredo); nenhuma conta de serviço criada e nenhum pool de identidade.
