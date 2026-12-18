@@ -4,7 +4,7 @@
 
 *Agente Diagnóstico Territorial da Força de Trabalho na Saúde*
 
-[Web application (Portuguese)](https://diagnostico-territorial.github.io/) · [Technical documentation (Portuguese)](README-development.md) · [License: GNU AGPL v3](LICENSE)
+[Web application (Portuguese)](https://diagnostico-territorial.github.io/) · [Technical documentation (Portuguese)](README-development.md) · [License: GNU AGPL v3](LICENSE) · [DOI: 10.5281/zenodo.25398133](https://doi.org/10.5281/zenodo.25398133)
 
 **Research software — version 1.0.0.** This README describes version 1.0.0 of the Territorial Diagnostic Agent, dated 18 December 2026 (see [CITATION.cff](CITATION.cff)). It does not claim complete scientific validation. The live application may evolve independently of this version.
 
@@ -155,9 +155,11 @@ For scientific reproducibility and independent deployment, the repository provid
 
 ## 9. Citation
 
-The citation metadata (title, author, ORCID, version, release date, license and repository) are provided in [CITATION.cff](CITATION.cff), in the Citation File Format. The DOI will be included after the release is published.
+The citation metadata (title, author, ORCID, version, release date, license and repository) are provided in [CITATION.cff](CITATION.cff), in the Citation File Format. Version 1.0.0 is archived on Zenodo.
 
-Until the DOI is available, cite the software by its title, author, version (1.0.0) and repository URL. Once it is published, cite the version-specific DOI when reproducing analyses and include the concept DOI where appropriate to refer to the evolving project.
+The version-specific DOI of version 1.0.0 is [10.5281/zenodo.25398133](https://doi.org/10.5281/zenodo.25398133). The concept DOI, [10.5281/zenodo.25398132](https://doi.org/10.5281/zenodo.25398132), identifies the software across versions and always resolves to the latest one. Cite the version-specific DOI when reproducing analyses and include the concept DOI where appropriate to refer to the evolving project.
+
+Suggested citation: Hoff, G. (2026). *Agente Diagnóstico Territorial da Força de Trabalho na Saúde* (Version 1.0.0) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.25398133
 
 ## 10. License and contributions
 
@@ -177,4 +179,4 @@ O Agente Diagnóstico Territorial da Força de Trabalho na Saúde é um software
 
 O código-fonte é disponibilizado sob a [licença GNU AGPL v3](LICENSE), observadas suas condições e os direitos específicos de dados e componentes de terceiros.
 
-A apresentação científica em inglês foi priorizada para divulgação internacional. A documentação técnica, em português, está no [README-development.md](README-development.md) e em [Docs/](Docs/).
+A apresentação científica em inglês foi priorizada para divulgação internacional. A documentação técnica, em português, está no [README-development.md](README-development.md) e em [Docs/](Docs/). A versão 1.0.0 está arquivada no Zenodo, com o DOI [10.5281/zenodo.25398133](https://doi.org/10.5281/zenodo.25398133).

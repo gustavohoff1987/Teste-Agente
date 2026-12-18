@@ -1858,6 +1858,7 @@ sucesso (15/12/2026). O serviço não fez parte dela, e a release da versão 1.0
 Os scripts da conferência pela web ficam fora do repositório.
 
 Ponto de retomada: a publicação da interface do `526fcff3` está concluída. Ficam: a versão 1.0.0 no serviço, que depende de uma
-imagem nova, se for pedida; a release da versão 1.0.0, ainda não criada; os erros "waiting too long for an available instance"
+imagem nova, se for pedida; a release da versão 1.0.0, ainda não criada nesta data (foi criada em 18/12/2026: etiqueta `v1.0.0`, no
+commit `5466b93`, arquivada no Zenodo com o DOI `10.5281/zenodo.25398133`); os erros "waiting too long for an available instance"
 frente à linha de base da seção U; e a conferência V da interface pela pessoa responsável, que será registrada quando for
 informada.

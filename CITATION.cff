@@ -29,6 +29,14 @@ authors:
     affiliation: "Ministério da Saúde, Brasil"
 version: 1.0.0
 date-released: 2026-12-18
+doi: 10.5281/zenodo.25398133
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.25398133
+    description: "Versão 1.0.0 arquivada no Zenodo / Version 1.0.0 archived on Zenodo"
+  - type: doi
+    value: 10.5281/zenodo.25398132
+    description: "Todas as versões (aponta para a mais recente) / All versions (resolves to the latest)"
 license: AGPL-3.0-only
 repository-code: "https://github.com/gustavohoff1987/Teste-Agente"
 url: "https://diagnostico-territorial.github.io/"
