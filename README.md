@@ -6,7 +6,7 @@
 
 [Web application (Portuguese)](https://diagnostico-territorial.github.io/) · [Technical documentation (Portuguese)](README-development.md) · [License: GNU AGPL v3](LICENSE)
 
-**Research software — version 1.0.0.** This README describes version 1.0.0 of the Territorial Diagnostic Agent, dated 16 December 2026 (see [CITATION.cff](CITATION.cff)). It does not claim complete scientific validation. The live application may evolve independently of this version.
+**Research software — version 1.0.0.** This README describes version 1.0.0 of the Territorial Diagnostic Agent, dated 18 December 2026 (see [CITATION.cff](CITATION.cff)). It does not claim complete scientific validation. The live application may evolve independently of this version.
 
 ## 1. Overview
 
